@@ -1,0 +1,13 @@
+# Bear Case Against BLZE
+
+• **Elevated volatility and valuation momentum risk (0.3406 annualized volatility, 0.0859 premium to fast SMA):** The stock trades at an 8.6% premium to its 20-day moving average with annualized volatility exceeding 34%, suggesting the recent 48.7% 20-day return has pushed price well ahead of technical anchors. High volatility at stretched valuations typically precedes corrections.
+
+• **RSI signals overbought conditions (RSI: 65.5):** At 65.5, the RSI sits in overbought territory, indicating momentum may be exhausted and the stock vulnerable to pullback or consolidation rather than continued appreciation.
+
+• **Analyst downgrade reflects fundamental concerns (2025-11-27 downgrade on "weak growth"):** Despite positive recent news, analysts specifically cited weak growth concerns just 35 days ago. The two subsequent positive headlines (regulatory approval, partnership) may represent tactical bounces rather than resolution of the underlying growth deceleration.
+
+• **Year-long returns mask significant drawdown history (0.8053 YTD return but -0.1112 max drawdown):** While the 252-day return appears strong, the maximum drawdown of 11.1% demonstrates the stock has experienced material corrections. Current positioning near 52-week highs leaves limited margin of safety.
+
+• **Mixed sentiment with unresolved structural issues (mean sentiment +0.50, but analyst downgrade unrefuted):** Only 3 headlines in 30 days with mixed signals. The positive headlines do not explicitly address the analyst downgrade's "weak growth" thesis, leaving the core concern unresolved.
+
+STANCE_SCORE: -3

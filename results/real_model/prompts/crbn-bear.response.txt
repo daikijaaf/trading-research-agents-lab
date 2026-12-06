@@ -1,0 +1,13 @@
+# Bear Case Against CRBN
+
+• **Deteriorating momentum despite year-long gains**: The 252-day return of +13.33% masks sharply decelerating short-term performance—the 60-day return of +0.57% and 20-day return of +1.26% show the rally is stalling significantly, suggesting momentum is exhausted.
+
+• **Extreme volatility creates significant downside risk**: The annualized 20-day volatility of 24.97% is exceptionally high, and combined with a maximum 252-day drawdown of -28.62%, indicates CRBN is prone to sharp reversals that could wipe out gains quickly.
+
+• **Conflicting operational signals amid execution concerns**: Recent headlines (2025-12-02 and 2025-12-22) paint a contradictory picture—one reports missing expectations with sharply falling demand, while the other cites strong growth but acknowledges a costly recall. This operational uncertainty and quality issues raise red flags about sustainability.
+
+• **Extended valuation relative to volatility**: At 6.03% above the fast SMA and with RSI at 58.0 (not yet overbought but elevated), the stock is priced for optimism that conflicts with the demonstrated demand weakness reported in early December.
+
+• **Neutral sentiment offers no support case**: Zero positive headlines in the last 30 trading days, combined with neutral mean sentiment of 0.00, means there is no near-term catalyst or investor enthusiasm to justify further upside.
+
+STANCE_SCORE: -3

@@ -1,0 +1,13 @@
+# Bear Case Against DRFT on 2026-01-01
+
+• **Severe medium-term momentum collapse** (Return 60d: -0.2459, Return 20d: -0.0610): Despite three consecutive positive headlines, the stock has declined 24.6% over the past 60 days and remains down 6.1% over the last 20 days. This suggests recent "good news" sentiment has failed to arrest a deeper fundamental deterioration.
+
+• **Price fundamentally below both moving averages** (Price vs fast SMA: -0.1067; Fast SMA 123.64 vs Slow SMA 129.67): The stock trades 10.7% below its 20-day moving average while the fast SMA itself sits below the slow SMA, signaling bearish technical structure and lack of upward momentum confirmation.
+
+• **RSI indicates oversold conditions but with caveats** (RSI: 38.5): While technically oversold, RSI alone does not confirm reversal; combined with the negative price momentum above, this suggests weakness persists rather than a capitulation bottom.
+
+• **Extreme drawdown suggests underlying stress** (Max drawdown 252d: -0.3352; Drawdown from 252d high: -0.3240): The stock has surrendered 32-34% from its 252-day peak. The similarity between max drawdown and current drawdown indicates the stock has not recovered meaningfully and remains near its lows, undermining confidence in the recent positive headlines.
+
+• **Positive sentiment disconnect from price action** (News sentiment +1.00 vs Return 60d: -0.2459): Three consecutive positive stories in the last 30 days have failed to reverse the 60-day decline, suggesting either the headlines lack market credibility or underlying headwinds outweigh announced developments.
+
+STANCE_SCORE: -3

@@ -1,0 +1,11 @@
+# Bull Case for DRFT – 2026-01-01
+
+• **Unanimous positive sentiment (3 positive headlines, mean +1.00):** All recent news over the past 30 trading days is constructive, including a recovery plan, new partnership expansion, and beating expectations on core product demand. This signals genuine operational momentum and market validation.
+
+• **RSI at 38.5 indicates oversold conditions:** The stock is in oversold territory, historically associated with mean-reversion opportunities. Combined with positive news flow, this suggests the market may have over-discounted recent bad price action.
+
+• **Deep drawdown creates asymmetric risk/reward:** At -32.4% drawdown from the 252d high and -33.5% max drawdown, the stock has already suffered substantial punishment. The recent positive catalysts (recovery plan, partnership, beat) suggest the worst may be priced in, offering better risk/reward than at higher prices.
+
+• **Recent operational beat vs. negative price action divergence:** Despite beating expectations just days ago (2025-12-30), the stock remains down 24.6% over 60d and 14.3% over 252d. This disconnect between improving fundamentals and lagging price suggests potential catch-up opportunity as sentiment normalizes.
+
+STANCE_SCORE: 2

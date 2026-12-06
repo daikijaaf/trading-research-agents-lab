@@ -1,0 +1,13 @@
+# Bull Case for CRBN on 2026-01-01
+
+• **Strong medium-term momentum (252d return: +13.33%)**: CRBN has delivered double-digit annualized returns over the past year, demonstrating the company's ability to create shareholder value and recover from challenges.
+
+• **Price above both moving averages (fast SMA gap: +6.03%)**: The stock is trading 6% above its 20-day fast SMA and significantly above its 200-day slow SMA (271.14), suggesting positive near-term technicals and an uptrend structure remains intact.
+
+• **RSI at 58.0 indicates room to run**: The relative strength index sits comfortably in mid-range territory—neither overbought nor oversold—suggesting the stock has not exhausted bullish momentum and room exists for further upside without obvious technical resistance.
+
+• **Modest recent drawdown (-2.01% from 252d high)**: Despite a maximum drawdown of -28.62% over the past year, current drawdown is only -2.01%, indicating the stock has largely recovered from its worst levels and risk/reward may be more balanced now.
+
+• **Mixed but resilient recent headlines**: Recent news shows the company faces headwinds (demand decline, costly recall), but the latest headline (12-22) pivots to "strong growth," suggesting operational resilience and potential narrative improvement heading into 2026.
+
+STANCE_SCORE: 2

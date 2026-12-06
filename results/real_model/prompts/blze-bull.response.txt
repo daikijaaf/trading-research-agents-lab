@@ -1,0 +1,13 @@
+# Bull Case for BLZE – 2026-01-01
+
+• **Strong medium-term momentum**: The 60-day return of +38.91% and 252-day return of +80.53% demonstrate sustained upward price movement, indicating investor confidence and positive fundamental or technical shifts.
+
+• **Price above both moving averages**: Trading 8.59% above the fast SMA (323.62) and significantly above the slow SMA (252.89) suggests the stock remains in an established uptrend with support building underneath.
+
+• **RSI in bullish momentum zone**: An RSI of 65.5 indicates strong momentum without being overbought (which would be >70), leaving room for continued appreciation while still showing conviction behind the move.
+
+• **Recent positive news catalysts**: Over the last 30 trading days, positive sentiment outweighs negative (mean +0.50), with two key catalysts—regulatory approval for the flagship product and a new partnership announcement—providing concrete growth drivers heading into 2026.
+
+• **Limited downside risk from recent highs**: The drawdown from the 252-day high is only -0.79%, suggesting the stock has not retreated significantly and remains near its peak, indicating sustained buyer interest at current levels.
+
+STANCE_SCORE: 3

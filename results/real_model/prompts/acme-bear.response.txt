@@ -1,0 +1,13 @@
+# Bear Case Against ACME
+
+• **RSI at 67.1 signals overbought conditions** – The stock is trading in overbought territory, historically associated with pullback risk and mean reversion.
+
+• **Negative recent sentiment (-0.33 mean) with operational red flags** – Recent headlines include a company-issued slowdown warning and layoff announcement (2025-11-21), plus a miss on forecasts despite record sales in one division (2025-12-11), suggesting operational inconsistency and execution risk.
+
+• **High annualized volatility (28%) with elevated recent momentum** – The 20-day return of +19.34% and 60-day return of +30.27% reflect a sharp run-up that has outpaced the more modest 252-day return (+20.47%), raising sustainability concerns given the volatility profile.
+
+• **Stock is 15% above fast-moving average** – At a 15.03% premium to the 20-day SMA, the stock has extended significantly ahead of near-term technical support, leaving room for consolidation or retreat.
+
+• **Max drawdown history of -16.76% over 252 days** – The stock has experienced substantial past declines, indicating it is not immune to sharp reversals even during the measured 252-day window.
+
+STANCE_SCORE: -3
