@@ -1,0 +1,2438 @@
+[
+ {
+  "date": "2021-10-25",
+  "symbol": "ACME",
+  "headline": "Acme Industrial suspends a project after a fine and a penalty warning",
+  "label": "negative"
+ },
+ {
+  "date": "2021-10-25",
+  "symbol": "BLZE",
+  "headline": "Blaze Software presents at an industry conference this week",
+  "label": "neutral"
+ },
+ {
+  "date": "2021-10-25",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials raises its outlook after a record quarter",
+  "label": "positive"
+ },
+ {
+  "date": "2021-10-25",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics raises its outlook after a record quarter",
+  "label": "positive"
+ },
+ {
+  "date": "2021-11-08",
+  "symbol": "BLZE",
+  "headline": "Blaze Software keeps its dividend unchanged for the quarter",
+  "label": "neutral"
+ },
+ {
+  "date": "2021-11-11",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials suspends a project after a fine and a penalty warning",
+  "label": "negative"
+ },
+ {
+  "date": "2021-11-11",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics warns of a slowdown and announces layoffs",
+  "label": "negative"
+ },
+ {
+  "date": "2021-11-12",
+  "symbol": "ACME",
+  "headline": "Acme Industrial warns of a slowdown and announces layoffs",
+  "label": "negative"
+ },
+ {
+  "date": "2021-11-17",
+  "symbol": "BLZE",
+  "headline": "Blaze Software misses forecasts despite record sales in one division",
+  "label": "negative"
+ },
+ {
+  "date": "2021-11-23",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics disappoints as profits decline and risks mount",
+  "label": "negative"
+ },
+ {
+  "date": "2021-11-29",
+  "symbol": "ACME",
+  "headline": "Acme Industrial suspends a project after a fine and a penalty warning",
+  "label": "negative"
+ },
+ {
+  "date": "2021-11-29",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials reports strong growth despite a costly recall",
+  "label": "positive"
+ },
+ {
+  "date": "2021-12-03",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics launches a breakthrough product to robust demand",
+  "label": "positive"
+ },
+ {
+  "date": "2021-12-08",
+  "symbol": "BLZE",
+  "headline": "Blaze Software cuts jobs even as a new product wins approval",
+  "label": "negative"
+ },
+ {
+  "date": "2021-12-10",
+  "symbol": "ACME",
+  "headline": "Acme Industrial misses forecasts despite record sales in one division",
+  "label": "negative"
+ },
+ {
+  "date": "2021-12-15",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials outperforms rivals as orders accelerate",
+  "label": "positive"
+ },
+ {
+  "date": "2021-12-21",
+  "symbol": "BLZE",
+  "headline": "Blaze Software updates its corporate calendar for the year",
+  "label": "neutral"
+ },
+ {
+  "date": "2021-12-22",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics beats expectations as demand for its core products grows",
+  "label": "positive"
+ },
+ {
+  "date": "2021-12-28",
+  "symbol": "ACME",
+  "headline": "Acme Industrial launches a breakthrough product to robust demand",
+  "label": "positive"
+ },
+ {
+  "date": "2021-12-28",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials holds its annual meeting and confirms existing plans",
+  "label": "neutral"
+ },
+ {
+  "date": "2021-12-31",
+  "symbol": "BLZE",
+  "headline": "Blaze Software shares surge as new partnership expands its market",
+  "label": "positive"
+ },
+ {
+  "date": "2021-12-31",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics raises its outlook after a record quarter",
+  "label": "positive"
+ },
+ {
+  "date": "2022-01-11",
+  "symbol": "ACME",
+  "headline": "Acme Industrial faces a lawsuit over delays and a supply shortage",
+  "label": "negative"
+ },
+ {
+  "date": "2022-01-11",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials presents at an industry conference this week",
+  "label": "neutral"
+ },
+ {
+  "date": "2022-01-17",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics shares plunge on a product recall and a regulatory probe",
+  "label": "negative"
+ },
+ {
+  "date": "2022-01-18",
+  "symbol": "BLZE",
+  "headline": "Blaze Software shares plunge on a product recall and a regulatory probe",
+  "label": "negative"
+ },
+ {
+  "date": "2022-01-26",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics announces a recovery plan that wins investor praise",
+  "label": "positive"
+ },
+ {
+  "date": "2022-01-27",
+  "symbol": "ACME",
+  "headline": "Acme Industrial cuts its outlook after a weak quarter and rising losses",
+  "label": "negative"
+ },
+ {
+  "date": "2022-01-31",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials reports strong profit growth and an expansion plan",
+  "label": "positive"
+ },
+ {
+  "date": "2022-02-04",
+  "symbol": "BLZE",
+  "headline": "Blaze Software announces a recovery plan that wins investor praise",
+  "label": "positive"
+ },
+ {
+  "date": "2022-02-08",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics files routine disclosures with the exchange",
+  "label": "neutral"
+ },
+ {
+  "date": "2022-02-14",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials announces a recovery plan that wins investor praise",
+  "label": "positive"
+ },
+ {
+  "date": "2022-02-16",
+  "symbol": "ACME",
+  "headline": "Acme Industrial faces a lawsuit over delays and a supply shortage",
+  "label": "negative"
+ },
+ {
+  "date": "2022-02-22",
+  "symbol": "BLZE",
+  "headline": "Blaze Software beats expectations but warns of a slowdown ahead",
+  "label": "positive"
+ },
+ {
+  "date": "2022-02-23",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials cuts jobs even as a new product wins approval",
+  "label": "negative"
+ },
+ {
+  "date": "2022-02-28",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics announces a recovery plan that wins investor praise",
+  "label": "positive"
+ },
+ {
+  "date": "2022-03-07",
+  "symbol": "ACME",
+  "headline": "Acme Industrial wins regulatory approval for its flagship product",
+  "label": "positive"
+ },
+ {
+  "date": "2022-03-09",
+  "symbol": "BLZE",
+  "headline": "Blaze Software reports strong growth despite a costly recall",
+  "label": "positive"
+ },
+ {
+  "date": "2022-03-10",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics updates its corporate calendar for the year",
+  "label": "neutral"
+ },
+ {
+  "date": "2022-03-11",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials beats expectations but warns of a slowdown ahead",
+  "label": "positive"
+ },
+ {
+  "date": "2022-03-16",
+  "symbol": "ACME",
+  "headline": "Acme Industrial reports strong growth despite a costly recall",
+  "label": "positive"
+ },
+ {
+  "date": "2022-03-21",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics presents at an industry conference this week",
+  "label": "neutral"
+ },
+ {
+  "date": "2022-03-25",
+  "symbol": "BLZE",
+  "headline": "Blaze Software beats expectations as demand for its core products grows",
+  "label": "positive"
+ },
+ {
+  "date": "2022-03-31",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials updates its corporate calendar for the year",
+  "label": "neutral"
+ },
+ {
+  "date": "2022-04-01",
+  "symbol": "ACME",
+  "headline": "Acme Industrial reports strong growth despite a costly recall",
+  "label": "positive"
+ },
+ {
+  "date": "2022-04-08",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics disappoints as profits decline and risks mount",
+  "label": "negative"
+ },
+ {
+  "date": "2022-04-11",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials raises its outlook after a record quarter",
+  "label": "positive"
+ },
+ {
+  "date": "2022-04-12",
+  "symbol": "BLZE",
+  "headline": "Blaze Software updates its corporate calendar for the year",
+  "label": "neutral"
+ },
+ {
+  "date": "2022-04-14",
+  "symbol": "ACME",
+  "headline": "Acme Industrial launches a breakthrough product to robust demand",
+  "label": "positive"
+ },
+ {
+  "date": "2022-04-22",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials shares surge as new partnership expands its market",
+  "label": "positive"
+ },
+ {
+  "date": "2022-04-25",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics shares surge as new partnership expands its market",
+  "label": "positive"
+ },
+ {
+  "date": "2022-04-29",
+  "symbol": "BLZE",
+  "headline": "Blaze Software holds its annual meeting and confirms existing plans",
+  "label": "neutral"
+ },
+ {
+  "date": "2022-05-03",
+  "symbol": "ACME",
+  "headline": "Acme Industrial cuts its outlook after a weak quarter and rising losses",
+  "label": "negative"
+ },
+ {
+  "date": "2022-05-11",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials beats expectations as demand for its core products grows",
+  "label": "positive"
+ },
+ {
+  "date": "2022-05-16",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics outperforms rivals as orders accelerate",
+  "label": "positive"
+ },
+ {
+  "date": "2022-05-19",
+  "symbol": "BLZE",
+  "headline": "Blaze Software faces a lawsuit over delays and a supply shortage",
+  "label": "negative"
+ },
+ {
+  "date": "2022-05-20",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials reports strong profit growth and an expansion plan",
+  "label": "positive"
+ },
+ {
+  "date": "2022-05-24",
+  "symbol": "ACME",
+  "headline": "Acme Industrial updates its corporate calendar for the year",
+  "label": "neutral"
+ },
+ {
+  "date": "2022-05-31",
+  "symbol": "BLZE",
+  "headline": "Blaze Software updates its corporate calendar for the year",
+  "label": "neutral"
+ },
+ {
+  "date": "2022-05-31",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials reports strong growth despite a costly recall",
+  "label": "positive"
+ },
+ {
+  "date": "2022-05-31",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics raises its outlook after a record quarter",
+  "label": "positive"
+ },
+ {
+  "date": "2022-06-13",
+  "symbol": "ACME",
+  "headline": "Acme Industrial shares surge as new partnership expands its market",
+  "label": "positive"
+ },
+ {
+  "date": "2022-06-14",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials beats expectations as demand for its core products grows",
+  "label": "positive"
+ },
+ {
+  "date": "2022-06-17",
+  "symbol": "BLZE",
+  "headline": "Blaze Software warns of a slowdown and announces layoffs",
+  "label": "negative"
+ },
+ {
+  "date": "2022-06-21",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics downgraded by analysts on concerns about weak growth",
+  "label": "negative"
+ },
+ {
+  "date": "2022-06-30",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics reports strong growth despite a costly recall",
+  "label": "positive"
+ },
+ {
+  "date": "2022-07-04",
+  "symbol": "ACME",
+  "headline": "Acme Industrial launches a breakthrough product to robust demand",
+  "label": "positive"
+ },
+ {
+  "date": "2022-07-04",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials reports strong growth despite a costly recall",
+  "label": "positive"
+ },
+ {
+  "date": "2022-07-06",
+  "symbol": "BLZE",
+  "headline": "Blaze Software warns of a slowdown and announces layoffs",
+  "label": "negative"
+ },
+ {
+  "date": "2022-07-13",
+  "symbol": "ACME",
+  "headline": "Acme Industrial reports strong profit growth and an expansion plan",
+  "label": "positive"
+ },
+ {
+  "date": "2022-07-14",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics files routine disclosures with the exchange",
+  "label": "neutral"
+ },
+ {
+  "date": "2022-07-19",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials files routine disclosures with the exchange",
+  "label": "neutral"
+ },
+ {
+  "date": "2022-07-26",
+  "symbol": "BLZE",
+  "headline": "Blaze Software cuts its outlook after a weak quarter and rising losses",
+  "label": "negative"
+ },
+ {
+  "date": "2022-07-27",
+  "symbol": "ACME",
+  "headline": "Acme Industrial faces a lawsuit over delays and a supply shortage",
+  "label": "negative"
+ },
+ {
+  "date": "2022-08-02",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics cuts its outlook after a weak quarter and rising losses",
+  "label": "negative"
+ },
+ {
+  "date": "2022-08-05",
+  "symbol": "ACME",
+  "headline": "Acme Industrial outperforms rivals as orders accelerate",
+  "label": "positive"
+ },
+ {
+  "date": "2022-08-05",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials reports strong profit growth and an expansion plan",
+  "label": "positive"
+ },
+ {
+  "date": "2022-08-10",
+  "symbol": "BLZE",
+  "headline": "Blaze Software beats expectations as demand for its core products grows",
+  "label": "positive"
+ },
+ {
+  "date": "2022-08-16",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics reports strong profit growth and an expansion plan",
+  "label": "positive"
+ },
+ {
+  "date": "2022-08-22",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials launches a breakthrough product to robust demand",
+  "label": "positive"
+ },
+ {
+  "date": "2022-08-26",
+  "symbol": "ACME",
+  "headline": "Acme Industrial announces a recovery plan that wins investor praise",
+  "label": "positive"
+ },
+ {
+  "date": "2022-08-30",
+  "symbol": "BLZE",
+  "headline": "Blaze Software reports strong profit growth and an expansion plan",
+  "label": "positive"
+ },
+ {
+  "date": "2022-09-02",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials shares plunge on a product recall and a regulatory probe",
+  "label": "negative"
+ },
+ {
+  "date": "2022-09-05",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics reports strong profit growth and an expansion plan",
+  "label": "positive"
+ },
+ {
+  "date": "2022-09-09",
+  "symbol": "ACME",
+  "headline": "Acme Industrial names a new board member in a scheduled rotation",
+  "label": "neutral"
+ },
+ {
+  "date": "2022-09-14",
+  "symbol": "BLZE",
+  "headline": "Blaze Software misses forecasts despite record sales in one division",
+  "label": "negative"
+ },
+ {
+  "date": "2022-09-20",
+  "symbol": "ACME",
+  "headline": "Acme Industrial outperforms rivals as orders accelerate",
+  "label": "positive"
+ },
+ {
+  "date": "2022-09-23",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials suspends a project after a fine and a penalty warning",
+  "label": "negative"
+ },
+ {
+  "date": "2022-09-26",
+  "symbol": "BLZE",
+  "headline": "Blaze Software presents at an industry conference this week",
+  "label": "neutral"
+ },
+ {
+  "date": "2022-09-26",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics downgraded by analysts on concerns about weak growth",
+  "label": "negative"
+ },
+ {
+  "date": "2022-10-06",
+  "symbol": "ACME",
+  "headline": "Acme Industrial holds its annual meeting and confirms existing plans",
+  "label": "neutral"
+ },
+ {
+  "date": "2022-10-07",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics presents at an industry conference this week",
+  "label": "neutral"
+ },
+ {
+  "date": "2022-10-11",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials misses forecasts despite record sales in one division",
+  "label": "negative"
+ },
+ {
+  "date": "2022-10-12",
+  "symbol": "BLZE",
+  "headline": "Blaze Software outperforms rivals as orders accelerate",
+  "label": "positive"
+ },
+ {
+  "date": "2022-10-24",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics suspends a project after a fine and a penalty warning",
+  "label": "negative"
+ },
+ {
+  "date": "2022-10-25",
+  "symbol": "ACME",
+  "headline": "Acme Industrial outperforms rivals as orders accelerate",
+  "label": "positive"
+ },
+ {
+  "date": "2022-10-26",
+  "symbol": "BLZE",
+  "headline": "Blaze Software launches a breakthrough product to robust demand",
+  "label": "positive"
+ },
+ {
+  "date": "2022-11-01",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials warns of a slowdown and announces layoffs",
+  "label": "negative"
+ },
+ {
+  "date": "2022-11-04",
+  "symbol": "BLZE",
+  "headline": "Blaze Software faces a lawsuit over delays and a supply shortage",
+  "label": "negative"
+ },
+ {
+  "date": "2022-11-11",
+  "symbol": "ACME",
+  "headline": "Acme Industrial downgraded by analysts on concerns about weak growth",
+  "label": "negative"
+ },
+ {
+  "date": "2022-11-11",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics faces a lawsuit over delays and a supply shortage",
+  "label": "negative"
+ },
+ {
+  "date": "2022-11-22",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials faces a lawsuit over delays and a supply shortage",
+  "label": "negative"
+ },
+ {
+  "date": "2022-11-23",
+  "symbol": "BLZE",
+  "headline": "Blaze Software shares surge as new partnership expands its market",
+  "label": "positive"
+ },
+ {
+  "date": "2022-11-24",
+  "symbol": "ACME",
+  "headline": "Acme Industrial beats expectations as demand for its core products grows",
+  "label": "positive"
+ },
+ {
+  "date": "2022-11-25",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics holds its annual meeting and confirms existing plans",
+  "label": "neutral"
+ },
+ {
+  "date": "2022-12-05",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials misses expectations as demand falls sharply",
+  "label": "negative"
+ },
+ {
+  "date": "2022-12-08",
+  "symbol": "BLZE",
+  "headline": "Blaze Software reports strong profit growth and an expansion plan",
+  "label": "positive"
+ },
+ {
+  "date": "2022-12-09",
+  "symbol": "ACME",
+  "headline": "Acme Industrial raises its outlook after a record quarter",
+  "label": "positive"
+ },
+ {
+  "date": "2022-12-14",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics names a new board member in a scheduled rotation",
+  "label": "neutral"
+ },
+ {
+  "date": "2022-12-20",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials downgraded by analysts on concerns about weak growth",
+  "label": "negative"
+ },
+ {
+  "date": "2022-12-23",
+  "symbol": "ACME",
+  "headline": "Acme Industrial updates its corporate calendar for the year",
+  "label": "neutral"
+ },
+ {
+  "date": "2022-12-27",
+  "symbol": "BLZE",
+  "headline": "Blaze Software shares surge as new partnership expands its market",
+  "label": "positive"
+ },
+ {
+  "date": "2022-12-28",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics launches a breakthrough product to robust demand",
+  "label": "positive"
+ },
+ {
+  "date": "2023-01-06",
+  "symbol": "BLZE",
+  "headline": "Blaze Software launches a breakthrough product to robust demand",
+  "label": "positive"
+ },
+ {
+  "date": "2023-01-06",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials misses expectations as demand falls sharply",
+  "label": "negative"
+ },
+ {
+  "date": "2023-01-11",
+  "symbol": "ACME",
+  "headline": "Acme Industrial updates its corporate calendar for the year",
+  "label": "neutral"
+ },
+ {
+  "date": "2023-01-13",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics reports strong profit growth and an expansion plan",
+  "label": "positive"
+ },
+ {
+  "date": "2023-01-23",
+  "symbol": "ACME",
+  "headline": "Acme Industrial shares plunge on a product recall and a regulatory probe",
+  "label": "negative"
+ },
+ {
+  "date": "2023-01-23",
+  "symbol": "BLZE",
+  "headline": "Blaze Software keeps its dividend unchanged for the quarter",
+  "label": "neutral"
+ },
+ {
+  "date": "2023-01-24",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials names a new board member in a scheduled rotation",
+  "label": "neutral"
+ },
+ {
+  "date": "2023-01-24",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics outperforms rivals as orders accelerate",
+  "label": "positive"
+ },
+ {
+  "date": "2023-02-01",
+  "symbol": "BLZE",
+  "headline": "Blaze Software shares surge as new partnership expands its market",
+  "label": "positive"
+ },
+ {
+  "date": "2023-02-03",
+  "symbol": "ACME",
+  "headline": "Acme Industrial warns of a slowdown and announces layoffs",
+  "label": "negative"
+ },
+ {
+  "date": "2023-02-06",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics wins regulatory approval for its flagship product",
+  "label": "positive"
+ },
+ {
+  "date": "2023-02-08",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials faces a lawsuit over delays and a supply shortage",
+  "label": "negative"
+ },
+ {
+  "date": "2023-02-15",
+  "symbol": "BLZE",
+  "headline": "Blaze Software disappoints as profits decline and risks mount",
+  "label": "negative"
+ },
+ {
+  "date": "2023-02-21",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials suspends a project after a fine and a penalty warning",
+  "label": "negative"
+ },
+ {
+  "date": "2023-02-22",
+  "symbol": "ACME",
+  "headline": "Acme Industrial misses expectations as demand falls sharply",
+  "label": "negative"
+ },
+ {
+  "date": "2023-02-24",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics reports strong profit growth and an expansion plan",
+  "label": "positive"
+ },
+ {
+  "date": "2023-03-03",
+  "symbol": "BLZE",
+  "headline": "Blaze Software warns of a slowdown and announces layoffs",
+  "label": "negative"
+ },
+ {
+  "date": "2023-03-07",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials raises its outlook after a record quarter",
+  "label": "positive"
+ },
+ {
+  "date": "2023-03-09",
+  "symbol": "ACME",
+  "headline": "Acme Industrial downgraded by analysts on concerns about weak growth",
+  "label": "negative"
+ },
+ {
+  "date": "2023-03-16",
+  "symbol": "BLZE",
+  "headline": "Blaze Software presents at an industry conference this week",
+  "label": "neutral"
+ },
+ {
+  "date": "2023-03-17",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics shares surge as new partnership expands its market",
+  "label": "positive"
+ },
+ {
+  "date": "2023-03-20",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials reports strong profit growth and an expansion plan",
+  "label": "positive"
+ },
+ {
+  "date": "2023-03-24",
+  "symbol": "ACME",
+  "headline": "Acme Industrial wins regulatory approval for its flagship product",
+  "label": "positive"
+ },
+ {
+  "date": "2023-03-30",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials announces a recovery plan that wins investor praise",
+  "label": "positive"
+ },
+ {
+  "date": "2023-03-31",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics presents at an industry conference this week",
+  "label": "neutral"
+ },
+ {
+  "date": "2023-04-03",
+  "symbol": "BLZE",
+  "headline": "Blaze Software announces a recovery plan that wins investor praise",
+  "label": "positive"
+ },
+ {
+  "date": "2023-04-06",
+  "symbol": "ACME",
+  "headline": "Acme Industrial beats expectations but warns of a slowdown ahead",
+  "label": "positive"
+ },
+ {
+  "date": "2023-04-13",
+  "symbol": "BLZE",
+  "headline": "Blaze Software faces a lawsuit over delays and a supply shortage",
+  "label": "negative"
+ },
+ {
+  "date": "2023-04-17",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials launches a breakthrough product to robust demand",
+  "label": "positive"
+ },
+ {
+  "date": "2023-04-18",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics disappoints as profits decline and risks mount",
+  "label": "negative"
+ },
+ {
+  "date": "2023-04-21",
+  "symbol": "ACME",
+  "headline": "Acme Industrial keeps its dividend unchanged for the quarter",
+  "label": "neutral"
+ },
+ {
+  "date": "2023-04-28",
+  "symbol": "BLZE",
+  "headline": "Blaze Software suspends a project after a fine and a penalty warning",
+  "label": "negative"
+ },
+ {
+  "date": "2023-04-28",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials warns of a slowdown and announces layoffs",
+  "label": "negative"
+ },
+ {
+  "date": "2023-05-08",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics announces a recovery plan that wins investor praise",
+  "label": "positive"
+ },
+ {
+  "date": "2023-05-09",
+  "symbol": "ACME",
+  "headline": "Acme Industrial wins regulatory approval for its flagship product",
+  "label": "positive"
+ },
+ {
+  "date": "2023-05-09",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials wins regulatory approval for its flagship product",
+  "label": "positive"
+ },
+ {
+  "date": "2023-05-17",
+  "symbol": "BLZE",
+  "headline": "Blaze Software beats expectations as demand for its core products grows",
+  "label": "positive"
+ },
+ {
+  "date": "2023-05-22",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials suspends a project after a fine and a penalty warning",
+  "label": "negative"
+ },
+ {
+  "date": "2023-05-23",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics updates its corporate calendar for the year",
+  "label": "neutral"
+ },
+ {
+  "date": "2023-05-26",
+  "symbol": "BLZE",
+  "headline": "Blaze Software reports strong growth despite a costly recall",
+  "label": "positive"
+ },
+ {
+  "date": "2023-05-30",
+  "symbol": "ACME",
+  "headline": "Acme Industrial misses expectations as demand falls sharply",
+  "label": "negative"
+ },
+ {
+  "date": "2023-06-02",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials beats expectations but warns of a slowdown ahead",
+  "label": "positive"
+ },
+ {
+  "date": "2023-06-12",
+  "symbol": "BLZE",
+  "headline": "Blaze Software beats expectations but warns of a slowdown ahead",
+  "label": "positive"
+ },
+ {
+  "date": "2023-06-13",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics updates its corporate calendar for the year",
+  "label": "neutral"
+ },
+ {
+  "date": "2023-06-20",
+  "symbol": "ACME",
+  "headline": "Acme Industrial holds its annual meeting and confirms existing plans",
+  "label": "neutral"
+ },
+ {
+  "date": "2023-06-20",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials reports strong profit growth and an expansion plan",
+  "label": "positive"
+ },
+ {
+  "date": "2023-06-23",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics wins regulatory approval for its flagship product",
+  "label": "positive"
+ },
+ {
+  "date": "2023-06-30",
+  "symbol": "BLZE",
+  "headline": "Blaze Software cuts jobs even as a new product wins approval",
+  "label": "negative"
+ },
+ {
+  "date": "2023-07-04",
+  "symbol": "ACME",
+  "headline": "Acme Industrial beats expectations but warns of a slowdown ahead",
+  "label": "positive"
+ },
+ {
+  "date": "2023-07-06",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics raises its outlook after a record quarter",
+  "label": "positive"
+ },
+ {
+  "date": "2023-07-07",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials faces a lawsuit over delays and a supply shortage",
+  "label": "negative"
+ },
+ {
+  "date": "2023-07-13",
+  "symbol": "ACME",
+  "headline": "Acme Industrial beats expectations as demand for its core products grows",
+  "label": "positive"
+ },
+ {
+  "date": "2023-07-18",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials shares plunge on a product recall and a regulatory probe",
+  "label": "negative"
+ },
+ {
+  "date": "2023-07-21",
+  "symbol": "BLZE",
+  "headline": "Blaze Software raises its outlook after a record quarter",
+  "label": "positive"
+ },
+ {
+  "date": "2023-07-24",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics beats expectations as demand for its core products grows",
+  "label": "positive"
+ },
+ {
+  "date": "2023-07-26",
+  "symbol": "ACME",
+  "headline": "Acme Industrial launches a breakthrough product to robust demand",
+  "label": "positive"
+ },
+ {
+  "date": "2023-08-01",
+  "symbol": "BLZE",
+  "headline": "Blaze Software shares surge as new partnership expands its market",
+  "label": "positive"
+ },
+ {
+  "date": "2023-08-08",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials warns of a slowdown and announces layoffs",
+  "label": "negative"
+ },
+ {
+  "date": "2023-08-08",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics updates its corporate calendar for the year",
+  "label": "neutral"
+ },
+ {
+  "date": "2023-08-10",
+  "symbol": "BLZE",
+  "headline": "Blaze Software presents at an industry conference this week",
+  "label": "neutral"
+ },
+ {
+  "date": "2023-08-11",
+  "symbol": "ACME",
+  "headline": "Acme Industrial raises its outlook after a record quarter",
+  "label": "positive"
+ },
+ {
+  "date": "2023-08-17",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics beats expectations as demand for its core products grows",
+  "label": "positive"
+ },
+ {
+  "date": "2023-08-22",
+  "symbol": "BLZE",
+  "headline": "Blaze Software misses forecasts despite record sales in one division",
+  "label": "negative"
+ },
+ {
+  "date": "2023-08-24",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials wins regulatory approval for its flagship product",
+  "label": "positive"
+ },
+ {
+  "date": "2023-08-31",
+  "symbol": "ACME",
+  "headline": "Acme Industrial beats expectations as demand for its core products grows",
+  "label": "positive"
+ },
+ {
+  "date": "2023-08-31",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics outperforms rivals as orders accelerate",
+  "label": "positive"
+ },
+ {
+  "date": "2023-09-01",
+  "symbol": "BLZE",
+  "headline": "Blaze Software files routine disclosures with the exchange",
+  "label": "neutral"
+ },
+ {
+  "date": "2023-09-12",
+  "symbol": "BLZE",
+  "headline": "Blaze Software suspends a project after a fine and a penalty warning",
+  "label": "negative"
+ },
+ {
+  "date": "2023-09-12",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials beats expectations but warns of a slowdown ahead",
+  "label": "positive"
+ },
+ {
+  "date": "2023-09-14",
+  "symbol": "ACME",
+  "headline": "Acme Industrial beats expectations as demand for its core products grows",
+  "label": "positive"
+ },
+ {
+  "date": "2023-09-15",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics announces a recovery plan that wins investor praise",
+  "label": "positive"
+ },
+ {
+  "date": "2023-09-28",
+  "symbol": "BLZE",
+  "headline": "Blaze Software beats expectations as demand for its core products grows",
+  "label": "positive"
+ },
+ {
+  "date": "2023-09-28",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials wins regulatory approval for its flagship product",
+  "label": "positive"
+ },
+ {
+  "date": "2023-10-05",
+  "symbol": "ACME",
+  "headline": "Acme Industrial warns of a slowdown and announces layoffs",
+  "label": "negative"
+ },
+ {
+  "date": "2023-10-05",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics wins regulatory approval for its flagship product",
+  "label": "positive"
+ },
+ {
+  "date": "2023-10-09",
+  "symbol": "BLZE",
+  "headline": "Blaze Software cuts jobs even as a new product wins approval",
+  "label": "negative"
+ },
+ {
+  "date": "2023-10-10",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials reports strong growth despite a costly recall",
+  "label": "positive"
+ },
+ {
+  "date": "2023-10-25",
+  "symbol": "ACME",
+  "headline": "Acme Industrial cuts jobs even as a new product wins approval",
+  "label": "negative"
+ },
+ {
+  "date": "2023-10-25",
+  "symbol": "BLZE",
+  "headline": "Blaze Software reports strong profit growth and an expansion plan",
+  "label": "positive"
+ },
+ {
+  "date": "2023-10-25",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics holds its annual meeting and confirms existing plans",
+  "label": "neutral"
+ },
+ {
+  "date": "2023-10-31",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials files routine disclosures with the exchange",
+  "label": "neutral"
+ },
+ {
+  "date": "2023-11-08",
+  "symbol": "ACME",
+  "headline": "Acme Industrial reports strong growth despite a costly recall",
+  "label": "positive"
+ },
+ {
+  "date": "2023-11-08",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics launches a breakthrough product to robust demand",
+  "label": "positive"
+ },
+ {
+  "date": "2023-11-15",
+  "symbol": "BLZE",
+  "headline": "Blaze Software announces a recovery plan that wins investor praise",
+  "label": "positive"
+ },
+ {
+  "date": "2023-11-21",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials beats expectations but warns of a slowdown ahead",
+  "label": "positive"
+ },
+ {
+  "date": "2023-11-22",
+  "symbol": "ACME",
+  "headline": "Acme Industrial shares plunge on a product recall and a regulatory probe",
+  "label": "negative"
+ },
+ {
+  "date": "2023-11-23",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics suspends a project after a fine and a penalty warning",
+  "label": "negative"
+ },
+ {
+  "date": "2023-11-27",
+  "symbol": "BLZE",
+  "headline": "Blaze Software reports strong profit growth and an expansion plan",
+  "label": "positive"
+ },
+ {
+  "date": "2023-12-04",
+  "symbol": "ACME",
+  "headline": "Acme Industrial shares plunge on a product recall and a regulatory probe",
+  "label": "negative"
+ },
+ {
+  "date": "2023-12-04",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics cuts its outlook after a weak quarter and rising losses",
+  "label": "negative"
+ },
+ {
+  "date": "2023-12-08",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials misses expectations as demand falls sharply",
+  "label": "negative"
+ },
+ {
+  "date": "2023-12-13",
+  "symbol": "BLZE",
+  "headline": "Blaze Software wins regulatory approval for its flagship product",
+  "label": "positive"
+ },
+ {
+  "date": "2023-12-14",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics presents at an industry conference this week",
+  "label": "neutral"
+ },
+ {
+  "date": "2023-12-25",
+  "symbol": "ACME",
+  "headline": "Acme Industrial disappoints as profits decline and risks mount",
+  "label": "negative"
+ },
+ {
+  "date": "2023-12-25",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics beats expectations but warns of a slowdown ahead",
+  "label": "positive"
+ },
+ {
+  "date": "2023-12-28",
+  "symbol": "BLZE",
+  "headline": "Blaze Software wins regulatory approval for its flagship product",
+  "label": "positive"
+ },
+ {
+  "date": "2023-12-28",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials presents at an industry conference this week",
+  "label": "neutral"
+ },
+ {
+  "date": "2024-01-09",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics beats expectations as demand for its core products grows",
+  "label": "positive"
+ },
+ {
+  "date": "2024-01-10",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials cuts its outlook after a weak quarter and rising losses",
+  "label": "negative"
+ },
+ {
+  "date": "2024-01-11",
+  "symbol": "ACME",
+  "headline": "Acme Industrial warns of a slowdown and announces layoffs",
+  "label": "negative"
+ },
+ {
+  "date": "2024-01-11",
+  "symbol": "BLZE",
+  "headline": "Blaze Software beats expectations but warns of a slowdown ahead",
+  "label": "positive"
+ },
+ {
+  "date": "2024-01-22",
+  "symbol": "BLZE",
+  "headline": "Blaze Software presents at an industry conference this week",
+  "label": "neutral"
+ },
+ {
+  "date": "2024-01-23",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics holds its annual meeting and confirms existing plans",
+  "label": "neutral"
+ },
+ {
+  "date": "2024-01-24",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials shares surge as new partnership expands its market",
+  "label": "positive"
+ },
+ {
+  "date": "2024-01-31",
+  "symbol": "ACME",
+  "headline": "Acme Industrial beats expectations but warns of a slowdown ahead",
+  "label": "positive"
+ },
+ {
+  "date": "2024-02-02",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials reports strong profit growth and an expansion plan",
+  "label": "positive"
+ },
+ {
+  "date": "2024-02-08",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics faces a lawsuit over delays and a supply shortage",
+  "label": "negative"
+ },
+ {
+  "date": "2024-02-12",
+  "symbol": "BLZE",
+  "headline": "Blaze Software beats expectations as demand for its core products grows",
+  "label": "positive"
+ },
+ {
+  "date": "2024-02-16",
+  "symbol": "ACME",
+  "headline": "Acme Industrial beats expectations as demand for its core products grows",
+  "label": "positive"
+ },
+ {
+  "date": "2024-02-19",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics announces a recovery plan that wins investor praise",
+  "label": "positive"
+ },
+ {
+  "date": "2024-02-20",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials announces a recovery plan that wins investor praise",
+  "label": "positive"
+ },
+ {
+  "date": "2024-02-27",
+  "symbol": "BLZE",
+  "headline": "Blaze Software outperforms rivals as orders accelerate",
+  "label": "positive"
+ },
+ {
+  "date": "2024-02-29",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials shares surge as new partnership expands its market",
+  "label": "positive"
+ },
+ {
+  "date": "2024-03-05",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics wins regulatory approval for its flagship product",
+  "label": "positive"
+ },
+ {
+  "date": "2024-03-08",
+  "symbol": "ACME",
+  "headline": "Acme Industrial reports strong profit growth and an expansion plan",
+  "label": "positive"
+ },
+ {
+  "date": "2024-03-11",
+  "symbol": "BLZE",
+  "headline": "Blaze Software shares plunge on a product recall and a regulatory probe",
+  "label": "negative"
+ },
+ {
+  "date": "2024-03-20",
+  "symbol": "ACME",
+  "headline": "Acme Industrial beats expectations but warns of a slowdown ahead",
+  "label": "positive"
+ },
+ {
+  "date": "2024-03-20",
+  "symbol": "BLZE",
+  "headline": "Blaze Software reports strong growth despite a costly recall",
+  "label": "positive"
+ },
+ {
+  "date": "2024-03-20",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials reports strong profit growth and an expansion plan",
+  "label": "positive"
+ },
+ {
+  "date": "2024-03-26",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics cuts jobs even as a new product wins approval",
+  "label": "negative"
+ },
+ {
+  "date": "2024-04-01",
+  "symbol": "ACME",
+  "headline": "Acme Industrial shares surge as new partnership expands its market",
+  "label": "positive"
+ },
+ {
+  "date": "2024-04-03",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials suspends a project after a fine and a penalty warning",
+  "label": "negative"
+ },
+ {
+  "date": "2024-04-09",
+  "symbol": "BLZE",
+  "headline": "Blaze Software wins regulatory approval for its flagship product",
+  "label": "positive"
+ },
+ {
+  "date": "2024-04-15",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics raises its outlook after a record quarter",
+  "label": "positive"
+ },
+ {
+  "date": "2024-04-18",
+  "symbol": "BLZE",
+  "headline": "Blaze Software wins regulatory approval for its flagship product",
+  "label": "positive"
+ },
+ {
+  "date": "2024-04-19",
+  "symbol": "ACME",
+  "headline": "Acme Industrial names a new board member in a scheduled rotation",
+  "label": "neutral"
+ },
+ {
+  "date": "2024-04-23",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials disappoints as profits decline and risks mount",
+  "label": "negative"
+ },
+ {
+  "date": "2024-04-24",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics wins regulatory approval for its flagship product",
+  "label": "positive"
+ },
+ {
+  "date": "2024-04-29",
+  "symbol": "BLZE",
+  "headline": "Blaze Software shares surge as new partnership expands its market",
+  "label": "positive"
+ },
+ {
+  "date": "2024-05-03",
+  "symbol": "ACME",
+  "headline": "Acme Industrial downgraded by analysts on concerns about weak growth",
+  "label": "negative"
+ },
+ {
+  "date": "2024-05-07",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials wins regulatory approval for its flagship product",
+  "label": "positive"
+ },
+ {
+  "date": "2024-05-10",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics shares surge as new partnership expands its market",
+  "label": "positive"
+ },
+ {
+  "date": "2024-05-14",
+  "symbol": "BLZE",
+  "headline": "Blaze Software names a new board member in a scheduled rotation",
+  "label": "neutral"
+ },
+ {
+  "date": "2024-05-16",
+  "symbol": "ACME",
+  "headline": "Acme Industrial presents at an industry conference this week",
+  "label": "neutral"
+ },
+ {
+  "date": "2024-05-22",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials raises its outlook after a record quarter",
+  "label": "positive"
+ },
+ {
+  "date": "2024-05-23",
+  "symbol": "BLZE",
+  "headline": "Blaze Software raises its outlook after a record quarter",
+  "label": "positive"
+ },
+ {
+  "date": "2024-05-27",
+  "symbol": "ACME",
+  "headline": "Acme Industrial beats expectations but warns of a slowdown ahead",
+  "label": "positive"
+ },
+ {
+  "date": "2024-05-27",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics cuts jobs even as a new product wins approval",
+  "label": "negative"
+ },
+ {
+  "date": "2024-06-05",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials presents at an industry conference this week",
+  "label": "neutral"
+ },
+ {
+  "date": "2024-06-05",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics holds its annual meeting and confirms existing plans",
+  "label": "neutral"
+ },
+ {
+  "date": "2024-06-06",
+  "symbol": "BLZE",
+  "headline": "Blaze Software disappoints as profits decline and risks mount",
+  "label": "negative"
+ },
+ {
+  "date": "2024-06-11",
+  "symbol": "ACME",
+  "headline": "Acme Industrial wins regulatory approval for its flagship product",
+  "label": "positive"
+ },
+ {
+  "date": "2024-06-18",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials outperforms rivals as orders accelerate",
+  "label": "positive"
+ },
+ {
+  "date": "2024-06-21",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics raises its outlook after a record quarter",
+  "label": "positive"
+ },
+ {
+  "date": "2024-06-27",
+  "symbol": "BLZE",
+  "headline": "Blaze Software beats expectations as demand for its core products grows",
+  "label": "positive"
+ },
+ {
+  "date": "2024-07-01",
+  "symbol": "ACME",
+  "headline": "Acme Industrial outperforms rivals as orders accelerate",
+  "label": "positive"
+ },
+ {
+  "date": "2024-07-03",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials holds its annual meeting and confirms existing plans",
+  "label": "neutral"
+ },
+ {
+  "date": "2024-07-08",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics reports strong profit growth and an expansion plan",
+  "label": "positive"
+ },
+ {
+  "date": "2024-07-15",
+  "symbol": "BLZE",
+  "headline": "Blaze Software beats expectations as demand for its core products grows",
+  "label": "positive"
+ },
+ {
+  "date": "2024-07-19",
+  "symbol": "ACME",
+  "headline": "Acme Industrial raises its outlook after a record quarter",
+  "label": "positive"
+ },
+ {
+  "date": "2024-07-19",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics faces a lawsuit over delays and a supply shortage",
+  "label": "negative"
+ },
+ {
+  "date": "2024-07-23",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials reports strong profit growth and an expansion plan",
+  "label": "positive"
+ },
+ {
+  "date": "2024-07-30",
+  "symbol": "ACME",
+  "headline": "Acme Industrial reports strong profit growth and an expansion plan",
+  "label": "positive"
+ },
+ {
+  "date": "2024-07-30",
+  "symbol": "BLZE",
+  "headline": "Blaze Software outperforms rivals as orders accelerate",
+  "label": "positive"
+ },
+ {
+  "date": "2024-08-02",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics misses forecasts despite record sales in one division",
+  "label": "negative"
+ },
+ {
+  "date": "2024-08-06",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials warns of a slowdown and announces layoffs",
+  "label": "negative"
+ },
+ {
+  "date": "2024-08-12",
+  "symbol": "BLZE",
+  "headline": "Blaze Software outperforms rivals as orders accelerate",
+  "label": "positive"
+ },
+ {
+  "date": "2024-08-14",
+  "symbol": "ACME",
+  "headline": "Acme Industrial wins regulatory approval for its flagship product",
+  "label": "positive"
+ },
+ {
+  "date": "2024-08-23",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics shares plunge on a product recall and a regulatory probe",
+  "label": "negative"
+ },
+ {
+  "date": "2024-08-27",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials misses expectations as demand falls sharply",
+  "label": "negative"
+ },
+ {
+  "date": "2024-08-28",
+  "symbol": "ACME",
+  "headline": "Acme Industrial misses forecasts despite record sales in one division",
+  "label": "negative"
+ },
+ {
+  "date": "2024-09-02",
+  "symbol": "BLZE",
+  "headline": "Blaze Software raises its outlook after a record quarter",
+  "label": "positive"
+ },
+ {
+  "date": "2024-09-05",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics outperforms rivals as orders accelerate",
+  "label": "positive"
+ },
+ {
+  "date": "2024-09-09",
+  "symbol": "ACME",
+  "headline": "Acme Industrial beats expectations as demand for its core products grows",
+  "label": "positive"
+ },
+ {
+  "date": "2024-09-10",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials wins regulatory approval for its flagship product",
+  "label": "positive"
+ },
+ {
+  "date": "2024-09-16",
+  "symbol": "BLZE",
+  "headline": "Blaze Software beats expectations but warns of a slowdown ahead",
+  "label": "positive"
+ },
+ {
+  "date": "2024-09-23",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials wins regulatory approval for its flagship product",
+  "label": "positive"
+ },
+ {
+  "date": "2024-09-23",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics shares surge as new partnership expands its market",
+  "label": "positive"
+ },
+ {
+  "date": "2024-09-25",
+  "symbol": "ACME",
+  "headline": "Acme Industrial reports strong growth despite a costly recall",
+  "label": "positive"
+ },
+ {
+  "date": "2024-10-02",
+  "symbol": "BLZE",
+  "headline": "Blaze Software downgraded by analysts on concerns about weak growth",
+  "label": "negative"
+ },
+ {
+  "date": "2024-10-02",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials beats expectations but warns of a slowdown ahead",
+  "label": "positive"
+ },
+ {
+  "date": "2024-10-10",
+  "symbol": "ACME",
+  "headline": "Acme Industrial names a new board member in a scheduled rotation",
+  "label": "neutral"
+ },
+ {
+  "date": "2024-10-10",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics launches a breakthrough product to robust demand",
+  "label": "positive"
+ },
+ {
+  "date": "2024-10-14",
+  "symbol": "BLZE",
+  "headline": "Blaze Software disappoints as profits decline and risks mount",
+  "label": "negative"
+ },
+ {
+  "date": "2024-10-15",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials raises its outlook after a record quarter",
+  "label": "positive"
+ },
+ {
+  "date": "2024-10-21",
+  "symbol": "ACME",
+  "headline": "Acme Industrial disappoints as profits decline and risks mount",
+  "label": "negative"
+ },
+ {
+  "date": "2024-10-30",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics shares surge as new partnership expands its market",
+  "label": "positive"
+ },
+ {
+  "date": "2024-10-31",
+  "symbol": "ACME",
+  "headline": "Acme Industrial downgraded by analysts on concerns about weak growth",
+  "label": "negative"
+ },
+ {
+  "date": "2024-10-31",
+  "symbol": "BLZE",
+  "headline": "Blaze Software updates its corporate calendar for the year",
+  "label": "neutral"
+ },
+ {
+  "date": "2024-10-31",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials shares plunge on a product recall and a regulatory probe",
+  "label": "negative"
+ },
+ {
+  "date": "2024-11-13",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics shares surge as new partnership expands its market",
+  "label": "positive"
+ },
+ {
+  "date": "2024-11-18",
+  "symbol": "ACME",
+  "headline": "Acme Industrial reports strong profit growth and an expansion plan",
+  "label": "positive"
+ },
+ {
+  "date": "2024-11-18",
+  "symbol": "BLZE",
+  "headline": "Blaze Software cuts jobs even as a new product wins approval",
+  "label": "negative"
+ },
+ {
+  "date": "2024-11-18",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials holds its annual meeting and confirms existing plans",
+  "label": "neutral"
+ },
+ {
+  "date": "2024-11-25",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics raises its outlook after a record quarter",
+  "label": "positive"
+ },
+ {
+  "date": "2024-12-03",
+  "symbol": "ACME",
+  "headline": "Acme Industrial cuts jobs even as a new product wins approval",
+  "label": "negative"
+ },
+ {
+  "date": "2024-12-06",
+  "symbol": "BLZE",
+  "headline": "Blaze Software presents at an industry conference this week",
+  "label": "neutral"
+ },
+ {
+  "date": "2024-12-06",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials names a new board member in a scheduled rotation",
+  "label": "neutral"
+ },
+ {
+  "date": "2024-12-12",
+  "symbol": "ACME",
+  "headline": "Acme Industrial reports strong growth despite a costly recall",
+  "label": "positive"
+ },
+ {
+  "date": "2024-12-16",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics keeps its dividend unchanged for the quarter",
+  "label": "neutral"
+ },
+ {
+  "date": "2024-12-23",
+  "symbol": "ACME",
+  "headline": "Acme Industrial reports strong profit growth and an expansion plan",
+  "label": "positive"
+ },
+ {
+  "date": "2024-12-24",
+  "symbol": "BLZE",
+  "headline": "Blaze Software misses expectations as demand falls sharply",
+  "label": "negative"
+ },
+ {
+  "date": "2024-12-24",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials shares plunge on a product recall and a regulatory probe",
+  "label": "negative"
+ },
+ {
+  "date": "2024-12-30",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics raises its outlook after a record quarter",
+  "label": "positive"
+ },
+ {
+  "date": "2025-01-02",
+  "symbol": "BLZE",
+  "headline": "Blaze Software reports strong profit growth and an expansion plan",
+  "label": "positive"
+ },
+ {
+  "date": "2025-01-03",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials warns of a slowdown and announces layoffs",
+  "label": "negative"
+ },
+ {
+  "date": "2025-01-06",
+  "symbol": "ACME",
+  "headline": "Acme Industrial presents at an industry conference this week",
+  "label": "neutral"
+ },
+ {
+  "date": "2025-01-13",
+  "symbol": "BLZE",
+  "headline": "Blaze Software cuts jobs even as a new product wins approval",
+  "label": "negative"
+ },
+ {
+  "date": "2025-01-14",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics reports strong profit growth and an expansion plan",
+  "label": "positive"
+ },
+ {
+  "date": "2025-01-21",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials outperforms rivals as orders accelerate",
+  "label": "positive"
+ },
+ {
+  "date": "2025-01-24",
+  "symbol": "ACME",
+  "headline": "Acme Industrial beats expectations but warns of a slowdown ahead",
+  "label": "positive"
+ },
+ {
+  "date": "2025-01-24",
+  "symbol": "BLZE",
+  "headline": "Blaze Software beats expectations as demand for its core products grows",
+  "label": "positive"
+ },
+ {
+  "date": "2025-01-29",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics cuts jobs even as a new product wins approval",
+  "label": "negative"
+ },
+ {
+  "date": "2025-01-30",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials beats expectations but warns of a slowdown ahead",
+  "label": "positive"
+ },
+ {
+  "date": "2025-02-10",
+  "symbol": "BLZE",
+  "headline": "Blaze Software raises its outlook after a record quarter",
+  "label": "positive"
+ },
+ {
+  "date": "2025-02-10",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials warns of a slowdown and announces layoffs",
+  "label": "negative"
+ },
+ {
+  "date": "2025-02-12",
+  "symbol": "ACME",
+  "headline": "Acme Industrial reports strong profit growth and an expansion plan",
+  "label": "positive"
+ },
+ {
+  "date": "2025-02-13",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics beats expectations as demand for its core products grows",
+  "label": "positive"
+ },
+ {
+  "date": "2025-02-19",
+  "symbol": "BLZE",
+  "headline": "Blaze Software outperforms rivals as orders accelerate",
+  "label": "positive"
+ },
+ {
+  "date": "2025-02-25",
+  "symbol": "ACME",
+  "headline": "Acme Industrial misses forecasts despite record sales in one division",
+  "label": "negative"
+ },
+ {
+  "date": "2025-02-25",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials reports strong profit growth and an expansion plan",
+  "label": "positive"
+ },
+ {
+  "date": "2025-03-05",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics beats expectations as demand for its core products grows",
+  "label": "positive"
+ },
+ {
+  "date": "2025-03-06",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials misses forecasts despite record sales in one division",
+  "label": "negative"
+ },
+ {
+  "date": "2025-03-10",
+  "symbol": "ACME",
+  "headline": "Acme Industrial reports strong profit growth and an expansion plan",
+  "label": "positive"
+ },
+ {
+  "date": "2025-03-12",
+  "symbol": "BLZE",
+  "headline": "Blaze Software cuts its outlook after a weak quarter and rising losses",
+  "label": "negative"
+ },
+ {
+  "date": "2025-03-24",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials beats expectations but warns of a slowdown ahead",
+  "label": "positive"
+ },
+ {
+  "date": "2025-03-26",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics misses forecasts despite record sales in one division",
+  "label": "negative"
+ },
+ {
+  "date": "2025-03-28",
+  "symbol": "ACME",
+  "headline": "Acme Industrial raises its outlook after a record quarter",
+  "label": "positive"
+ },
+ {
+  "date": "2025-03-31",
+  "symbol": "BLZE",
+  "headline": "Blaze Software raises its outlook after a record quarter",
+  "label": "positive"
+ },
+ {
+  "date": "2025-04-08",
+  "symbol": "ACME",
+  "headline": "Acme Industrial outperforms rivals as orders accelerate",
+  "label": "positive"
+ },
+ {
+  "date": "2025-04-09",
+  "symbol": "BLZE",
+  "headline": "Blaze Software shares plunge on a product recall and a regulatory probe",
+  "label": "negative"
+ },
+ {
+  "date": "2025-04-10",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics downgraded by analysts on concerns about weak growth",
+  "label": "negative"
+ },
+ {
+  "date": "2025-04-14",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials launches a breakthrough product to robust demand",
+  "label": "positive"
+ },
+ {
+  "date": "2025-04-21",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics names a new board member in a scheduled rotation",
+  "label": "neutral"
+ },
+ {
+  "date": "2025-04-25",
+  "symbol": "ACME",
+  "headline": "Acme Industrial presents at an industry conference this week",
+  "label": "neutral"
+ },
+ {
+  "date": "2025-04-28",
+  "symbol": "BLZE",
+  "headline": "Blaze Software outperforms rivals as orders accelerate",
+  "label": "positive"
+ },
+ {
+  "date": "2025-05-01",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials downgraded by analysts on concerns about weak growth",
+  "label": "negative"
+ },
+ {
+  "date": "2025-05-02",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics wins regulatory approval for its flagship product",
+  "label": "positive"
+ },
+ {
+  "date": "2025-05-08",
+  "symbol": "ACME",
+  "headline": "Acme Industrial wins regulatory approval for its flagship product",
+  "label": "positive"
+ },
+ {
+  "date": "2025-05-14",
+  "symbol": "BLZE",
+  "headline": "Blaze Software shares plunge on a product recall and a regulatory probe",
+  "label": "negative"
+ },
+ {
+  "date": "2025-05-15",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics shares surge as new partnership expands its market",
+  "label": "positive"
+ },
+ {
+  "date": "2025-05-16",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials beats expectations but warns of a slowdown ahead",
+  "label": "positive"
+ },
+ {
+  "date": "2025-05-27",
+  "symbol": "ACME",
+  "headline": "Acme Industrial shares plunge on a product recall and a regulatory probe",
+  "label": "negative"
+ },
+ {
+  "date": "2025-05-29",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials shares plunge on a product recall and a regulatory probe",
+  "label": "negative"
+ },
+ {
+  "date": "2025-05-30",
+  "symbol": "BLZE",
+  "headline": "Blaze Software presents at an industry conference this week",
+  "label": "neutral"
+ },
+ {
+  "date": "2025-06-04",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics launches a breakthrough product to robust demand",
+  "label": "positive"
+ },
+ {
+  "date": "2025-06-06",
+  "symbol": "ACME",
+  "headline": "Acme Industrial holds its annual meeting and confirms existing plans",
+  "label": "neutral"
+ },
+ {
+  "date": "2025-06-09",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials misses forecasts despite record sales in one division",
+  "label": "negative"
+ },
+ {
+  "date": "2025-06-16",
+  "symbol": "BLZE",
+  "headline": "Blaze Software shares surge as new partnership expands its market",
+  "label": "positive"
+ },
+ {
+  "date": "2025-06-20",
+  "symbol": "ACME",
+  "headline": "Acme Industrial presents at an industry conference this week",
+  "label": "neutral"
+ },
+ {
+  "date": "2025-06-23",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials cuts its outlook after a weak quarter and rising losses",
+  "label": "negative"
+ },
+ {
+  "date": "2025-06-24",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics raises its outlook after a record quarter",
+  "label": "positive"
+ },
+ {
+  "date": "2025-07-01",
+  "symbol": "BLZE",
+  "headline": "Blaze Software files routine disclosures with the exchange",
+  "label": "neutral"
+ },
+ {
+  "date": "2025-07-02",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials downgraded by analysts on concerns about weak growth",
+  "label": "negative"
+ },
+ {
+  "date": "2025-07-08",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics downgraded by analysts on concerns about weak growth",
+  "label": "negative"
+ },
+ {
+  "date": "2025-07-09",
+  "symbol": "ACME",
+  "headline": "Acme Industrial names a new board member in a scheduled rotation",
+  "label": "neutral"
+ },
+ {
+  "date": "2025-07-10",
+  "symbol": "BLZE",
+  "headline": "Blaze Software outperforms rivals as orders accelerate",
+  "label": "positive"
+ },
+ {
+  "date": "2025-07-17",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials faces a lawsuit over delays and a supply shortage",
+  "label": "negative"
+ },
+ {
+  "date": "2025-07-24",
+  "symbol": "ACME",
+  "headline": "Acme Industrial beats expectations as demand for its core products grows",
+  "label": "positive"
+ },
+ {
+  "date": "2025-07-24",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics outperforms rivals as orders accelerate",
+  "label": "positive"
+ },
+ {
+  "date": "2025-07-25",
+  "symbol": "BLZE",
+  "headline": "Blaze Software shares surge as new partnership expands its market",
+  "label": "positive"
+ },
+ {
+  "date": "2025-07-30",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials cuts jobs even as a new product wins approval",
+  "label": "negative"
+ },
+ {
+  "date": "2025-08-08",
+  "symbol": "ACME",
+  "headline": "Acme Industrial cuts jobs even as a new product wins approval",
+  "label": "negative"
+ },
+ {
+  "date": "2025-08-11",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics presents at an industry conference this week",
+  "label": "neutral"
+ },
+ {
+  "date": "2025-08-12",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials suspends a project after a fine and a penalty warning",
+  "label": "negative"
+ },
+ {
+  "date": "2025-08-15",
+  "symbol": "BLZE",
+  "headline": "Blaze Software presents at an industry conference this week",
+  "label": "neutral"
+ },
+ {
+  "date": "2025-08-21",
+  "symbol": "ACME",
+  "headline": "Acme Industrial announces a recovery plan that wins investor praise",
+  "label": "positive"
+ },
+ {
+  "date": "2025-08-21",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics misses forecasts despite record sales in one division",
+  "label": "negative"
+ },
+ {
+  "date": "2025-08-22",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials shares plunge on a product recall and a regulatory probe",
+  "label": "negative"
+ },
+ {
+  "date": "2025-08-29",
+  "symbol": "BLZE",
+  "headline": "Blaze Software reports strong profit growth and an expansion plan",
+  "label": "positive"
+ },
+ {
+  "date": "2025-09-02",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials reports strong growth despite a costly recall",
+  "label": "positive"
+ },
+ {
+  "date": "2025-09-04",
+  "symbol": "ACME",
+  "headline": "Acme Industrial shares plunge on a product recall and a regulatory probe",
+  "label": "negative"
+ },
+ {
+  "date": "2025-09-04",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics cuts its outlook after a weak quarter and rising losses",
+  "label": "negative"
+ },
+ {
+  "date": "2025-09-15",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials faces a lawsuit over delays and a supply shortage",
+  "label": "negative"
+ },
+ {
+  "date": "2025-09-16",
+  "symbol": "BLZE",
+  "headline": "Blaze Software cuts its outlook after a weak quarter and rising losses",
+  "label": "negative"
+ },
+ {
+  "date": "2025-09-17",
+  "symbol": "ACME",
+  "headline": "Acme Industrial cuts its outlook after a weak quarter and rising losses",
+  "label": "negative"
+ },
+ {
+  "date": "2025-09-23",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics misses forecasts despite record sales in one division",
+  "label": "negative"
+ },
+ {
+  "date": "2025-09-29",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials disappoints as profits decline and risks mount",
+  "label": "negative"
+ },
+ {
+  "date": "2025-10-01",
+  "symbol": "BLZE",
+  "headline": "Blaze Software announces a recovery plan that wins investor praise",
+  "label": "positive"
+ },
+ {
+  "date": "2025-10-07",
+  "symbol": "ACME",
+  "headline": "Acme Industrial suspends a project after a fine and a penalty warning",
+  "label": "negative"
+ },
+ {
+  "date": "2025-10-07",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics cuts its outlook after a weak quarter and rising losses",
+  "label": "negative"
+ },
+ {
+  "date": "2025-10-14",
+  "symbol": "BLZE",
+  "headline": "Blaze Software cuts jobs even as a new product wins approval",
+  "label": "negative"
+ },
+ {
+  "date": "2025-10-17",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials outperforms rivals as orders accelerate",
+  "label": "positive"
+ },
+ {
+  "date": "2025-10-17",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics beats expectations but warns of a slowdown ahead",
+  "label": "positive"
+ },
+ {
+  "date": "2025-10-27",
+  "symbol": "ACME",
+  "headline": "Acme Industrial announces a recovery plan that wins investor praise",
+  "label": "positive"
+ },
+ {
+  "date": "2025-10-28",
+  "symbol": "BLZE",
+  "headline": "Blaze Software reports strong growth despite a costly recall",
+  "label": "positive"
+ },
+ {
+  "date": "2025-10-30",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials files routine disclosures with the exchange",
+  "label": "neutral"
+ },
+ {
+  "date": "2025-10-30",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics shares plunge on a product recall and a regulatory probe",
+  "label": "negative"
+ },
+ {
+  "date": "2025-11-11",
+  "symbol": "ACME",
+  "headline": "Acme Industrial raises its outlook after a record quarter",
+  "label": "positive"
+ },
+ {
+  "date": "2025-11-14",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics beats expectations as demand for its core products grows",
+  "label": "positive"
+ },
+ {
+  "date": "2025-11-17",
+  "symbol": "BLZE",
+  "headline": "Blaze Software outperforms rivals as orders accelerate",
+  "label": "positive"
+ },
+ {
+  "date": "2025-11-20",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials warns of a slowdown and announces layoffs",
+  "label": "negative"
+ },
+ {
+  "date": "2025-11-21",
+  "symbol": "ACME",
+  "headline": "Acme Industrial warns of a slowdown and announces layoffs",
+  "label": "negative"
+ },
+ {
+  "date": "2025-11-27",
+  "symbol": "BLZE",
+  "headline": "Blaze Software downgraded by analysts on concerns about weak growth",
+  "label": "negative"
+ },
+ {
+  "date": "2025-11-28",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics announces a recovery plan that wins investor praise",
+  "label": "positive"
+ },
+ {
+  "date": "2025-12-02",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials misses expectations as demand falls sharply",
+  "label": "negative"
+ },
+ {
+  "date": "2025-12-08",
+  "symbol": "BLZE",
+  "headline": "Blaze Software wins regulatory approval for its flagship product",
+  "label": "positive"
+ },
+ {
+  "date": "2025-12-11",
+  "symbol": "ACME",
+  "headline": "Acme Industrial misses forecasts despite record sales in one division",
+  "label": "negative"
+ },
+ {
+  "date": "2025-12-15",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics shares surge as new partnership expands its market",
+  "label": "positive"
+ },
+ {
+  "date": "2025-12-18",
+  "symbol": "BLZE",
+  "headline": "Blaze Software shares surge as new partnership expands its market",
+  "label": "positive"
+ },
+ {
+  "date": "2025-12-22",
+  "symbol": "CRBN",
+  "headline": "Carbon Materials reports strong growth despite a costly recall",
+  "label": "positive"
+ },
+ {
+  "date": "2025-12-30",
+  "symbol": "DRFT",
+  "headline": "Draft Logistics beats expectations as demand for its core products grows",
+  "label": "positive"
+ },
+ {
+  "date": "2026-01-01",
+  "symbol": "ACME",
+  "headline": "Acme Industrial holds its annual meeting and confirms existing plans",
+  "label": "neutral"
+ }
+]
