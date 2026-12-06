@@ -1,0 +1,3 @@
+# No third-party dependencies: the lab runs on the Python 3.12
+# standard library only. This file exists so CI and setup commands
+# have a stable target.
