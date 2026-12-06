@@ -35,13 +35,21 @@
 - `test_bad_fraction_order_rejected`
 - `test_zero_rounds_rejected`
 
-### test_evaluation.py (5 tests)
+### test_evaluation.py (13 tests)
 
 - `test_buy`
 - `test_sell`
 - `test_hold_band`
 - `test_evaluation_reproduces_exactly`
 - `test_evaluation_shape`
+- `test_zero_rate_is_the_original_accounting`
+- `test_costs_come_out_of_cash`
+- `test_all_four_strategies_present`
+- `test_zero_cost_blocks_reproduce_published`
+- `test_costs_never_help`
+- `test_random_forest_outcome_accounting`
+- `test_multiple_testing_block`
+- `test_zero_cost_rate_makes_variants_equal`
 
 ### test_indicators.py (9 tests)
 
@@ -54,6 +62,21 @@
 - `test_rsi_flat_is_50`
 - `test_rsi_needs_history`
 - `test_compute_indicators_shape`
+
+### test_random_forest.py (12 tests)
+
+- `test_features_none_on_short_history`
+- `test_features_match_quant_snapshot`
+- `test_features_do_not_depend_on_future_prices`
+- `test_up_down_and_missing`
+- `test_samples_exist`
+- `test_eligible_samples_have_known_labels`
+- `test_ineligible_samples_are_excluded`
+- `test_train_forest_none_below_min_samples`
+- `test_train_forest_trains_in_window`
+- `test_determinism_same_seed`
+- `test_learns_a_separable_pattern`
+- `test_tie_predicts_zero`
 
 ### test_real_model.py (5 tests)
 
@@ -72,7 +95,21 @@
 - `test_aggregate_empty`
 - `test_accuracy_counts`
 
-Total: 47 tests.
+### test_stats.py (11 tests)
+
+- `test_known_value`
+- `test_none_on_constant_series`
+- `test_annualized_scales_by_sqrt_252`
+- `test_daily_returns`
+- `test_symmetric_series_has_zero_skew`
+- `test_kurtosis_bounds`
+- `test_zero_below_two_trials`
+- `test_grows_with_trials`
+- `test_probability_bounds`
+- `test_more_trials_deflate`
+- `test_weak_series_scores_low`
+
+Total: 78 tests.
 
 ## Stated gaps
 
