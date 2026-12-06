@@ -13,10 +13,12 @@
 - **FR-07 Debate with counter-fact rebuttals**: In rounds after the first, a side may rebut the other's strongest claim only when a named counter-fact holds in the snapshots; a rebuttal scales the claim's weight and is recorded.
 - **FR-08 Judge decision under a pre-registered rule**: Net score after the debate is compared with the configured buy/sell thresholds, subject to the Risk veto; the full record of every decision is kept.
 - **FR-09 Paper portfolio accounting**: Cash and fractional positions are tracked exactly; decisions at close t fill at close t+1; the stop rule exits positions that fall the configured amount from entry.
-- **FR-10 Walk-forward evaluation against two benchmarks**: The committee, buy-and-hold and a single SMA rule run on the same window and capital; returns, max drawdown and trade counts are reported for all three.
+- **FR-10 Walk-forward evaluation against benchmarks**: The committee, buy-and-hold, a single SMA rule and a random forest run on the same window and capital; returns, max drawdown and trade counts are reported for all four.
 - **FR-11 Decision verification (the outcome)**: Each committee decision is verified under the correctness rule fixed in evaluate.py (forward return over the horizon, with the HOLD band); exclusions are counted and reported.
 - **FR-12 Opt-in real-model Bull/Bear**: With real_model.enabled, a real model writes the Bull and Bear cases from the same facts block; prompts, outputs, usage and estimated cost are recorded, and the outputs never feed the evaluation.
 - **FR-13 Auto-generated documentation set**: generate_docs.py produces BRD, PRD, SDD, TSD and TRACEABILITY from the code, config and measured results.
+- **FR-14 Random forest benchmark, leak-free**: A random forest (standard library only) over the Quant indicators predicts the direction of the forward return; it is retrained at each decision date on samples whose labels were fully known before that date (embargo), and its implied decisions are judged by the same correctness rule as the committee's.
+- **FR-15 Transaction costs and multiple-testing correction**: The evaluation runs with zero transaction cost and with the configured per-trade rate applied to every strategy alike, and reports both, plus a Deflated Sharpe Ratio (Bailey & López de Prado, 2014) for the best strategy with the declared trial count.
 
 ## Non-functional requirements
 
@@ -29,6 +31,7 @@
 
 - `committee.agents`
 - `committee.debate_rounds`
+- `costs.rate_per_trade`
 - `data.headlines`
 - `data.prices_dir`
 - `data.seed`
@@ -42,6 +45,12 @@
 - `indicators.vol_window`
 - `portfolio.decision_interval_days`
 - `portfolio.initial_capital`
+- `random_forest.features_per_split`
+- `random_forest.max_depth`
+- `random_forest.min_samples_leaf`
+- `random_forest.min_train_samples`
+- `random_forest.n_trees`
+- `random_forest.seed`
 - `real_model.enabled`
 - `real_model.max_tokens`
 - `real_model.model`

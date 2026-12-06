@@ -13,9 +13,11 @@
 | FR-07 | Debate with counter-fact rebuttals | committee.py | test_committee.py |
 | FR-08 | Judge decision under a pre-registered rule | committee.py | test_committee.py |
 | FR-09 | Paper portfolio accounting | portfolio.py, evaluate.py | test_evaluation.py |
-| FR-10 | Walk-forward evaluation against two benchmarks | evaluate.py | test_evaluation.py |
+| FR-10 | Walk-forward evaluation against benchmarks | evaluate.py | test_evaluation.py |
 | FR-11 | Decision verification (the outcome) | evaluate.py | test_evaluation.py |
 | FR-12 | Opt-in real-model Bull/Bear | real_model.py | test_real_model.py |
 | FR-13 | Auto-generated documentation set | generate_docs.py | none (stated gap) |
+| FR-14 | Random forest benchmark, leak-free | random_forest.py, evaluate.py | test_random_forest.py |
+| FR-15 | Transaction costs and multiple-testing correction | stats.py, portfolio.py, evaluate.py | test_stats.py, test_evaluation.py |
 
-Business objectives map to requirements as follows: BO-1 -> FR-02, FR-10, FR-13; BO-2 -> FR-03..FR-08; BO-3 -> FR-09 and the absence of any broker code; BO-4 -> FR-10, FR-11; BO-5 -> FR-01; BO-6 -> FR-13.
+Business objectives map to requirements as follows: BO-1 -> FR-02, FR-10, FR-13; BO-2 -> FR-03..FR-08; BO-3 -> FR-09 and the absence of any broker code; BO-4 -> FR-10, FR-11, FR-14, FR-15; BO-5 -> FR-01; BO-6 -> FR-13.

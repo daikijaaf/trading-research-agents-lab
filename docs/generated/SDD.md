@@ -44,6 +44,10 @@
 
 `PaperPortfolio`, `max_drawdown_of_equity`, `equity`, `position_value`, `buy_to_fraction`, `sell_all`
 
+### random_forest.py
+
+`features_from_closes`, `forward_label`, `build_samples`, `eligible_samples`, `DecisionTree`, `RandomForest`, `train_forest`, `sqrt_features`, `fit`, `predict_one`, `fit`, `predict_proba_up`, `predict_one`
+
 ### real_model.py
 
 `facts_block`, `parse_stance_score`, `estimate_cost`, `make_default_caller`, `run_real`, `fmt`, `caller`
@@ -52,6 +56,10 @@
 
 `tokenize`, `score_headline`, `aggregate_headlines`, `classifier_accuracy`
 
+### stats.py
+
+`daily_returns`, `sharpe_ratio`, `annualized_sharpe`, `skewness`, `kurtosis`, `expected_max_sharpe`, `deflated_sharpe_ratio`
+
 ## Design decisions
 
 - **D1 Deterministic core**: the committee is plain functions over snapshots. No agent framework is used; reproducibility outranks graph machinery here, and the decision record is the state.
@@ -59,3 +67,4 @@
 - **D3 Claims carry evidence**: a claim object cannot be constructed in agents.py without its evidence dict being filled by the constructor call sites; the tests assert every produced claim has evidence.
 - **D4 Pre-registered rules in code**: claim weights, rebuttal factors and the correctness rule are constants in the modules that use them, named in the README, and changing them is an evaluation-side change under changes.json discipline.
 - **D5 Real model at the wording layer only**: the opt-in path replaces Bull/Bear prose, parses one stance number, and is fenced off from the evaluation.
+- **D6 Leak-free ML benchmark, costs as accounting**: the random forest trains only on samples whose labels were known before the decision date (label_known_idx embargo, asserted by tests), and transaction costs are charged inside the portfolio so they change sizes and cash, never which decisions a strategy makes.
