@@ -2,7 +2,7 @@
 
 Window: 2024-01-29 to 2026-01-01 (504 trading days), decisions every 20 days, horizon 20 days, debate rounds 2, paper capital 1000000.
 
-## Outcome (layer 1)
+## Outcome (layer 1): the committee
 
 Verified decisions: 45 of 100 judged (rate 0.45); 4 decision(s) excluded because their horizon runs past the data end, of 104 decisions in total.
 
@@ -12,16 +12,45 @@ Verified decisions: 45 of 100 judged (rate 0.45); 4 decision(s) excluded because
 | SELL | 16 | 35 | 0.457143 |
 | HOLD | 11 | 30 | 0.366667 |
 
-## Strategies (paper, same window and capital)
+## Random forest benchmark: implied-decision correctness
 
-| Strategy | Final equity | Total return | Max drawdown | Trades |
-| --- | --- | --- | --- | --- |
-| committee | 1131903.65 | +13.19% | -14.48% | 25 |
-| buy_and_hold | 1302081.01 | +30.21% | -9.67% | 4 |
-| single_rule | 1208678.94 | +20.87% | -8.59% | 35 |
+The forest (config: {'n_trees': 25, 'max_depth': 4, 'min_samples_leaf': 5, 'features_per_split': 3, 'min_train_samples': 40, 'seed': 20261207}) predicts the direction of the forward return from the Quant indicators. Its implied decisions are judged by the same rule: 54 of 100 correct (rate 0.54); 4 excluded (horizon past data end), 0 without a prediction (not enough eligible training samples). Training samples per decision date: 104 to 204 of 208 labelled samples in total, all with labels fully known before the decision date (embargo enforced in code).
+
+| Implied decision | Correct | Judged | Rate |
+| --- | --- | --- | --- |
+| BUY | 39 | 71 | 0.549296 |
+| SELL | 15 | 29 | 0.517241 |
+
+## Strategies, no transaction costs (paper, same window and capital)
+
+| Strategy | Final equity | Total return | Max drawdown | Trades | Total costs | Sharpe (ann.) |
+| --- | --- | --- | --- | --- | --- | --- |
+| committee | 1131903.65 | +13.19% | -14.48% | 25 | 0.00 | 0.701633 |
+| buy_and_hold | 1302081.01 | +30.21% | -9.67% | 4 | 0.00 | 1.075449 |
+| single_rule | 1208678.94 | +20.87% | -8.59% | 35 | 0.00 | 1.067807 |
+| random_forest | 1293559.57 | +29.36% | -12.73% | 41 | 0.00 | 1.272735 |
+
+## Strategies, with transaction costs (0.10% of trade value per trade)
+
+| Strategy | Final equity | Total return | Max drawdown | Trades | Total costs | Sharpe (ann.) |
+| --- | --- | --- | --- | --- | --- | --- |
+| committee | 1126740.58 | +12.67% | -14.64% | 25 | 4665.88 | 0.676808 |
+| buy_and_hold | 1301102.20 | +30.11% | -9.66% | 4 | 999.00 | 1.076385 |
+| single_rule | 1198394.16 | +19.84% | -8.73% | 35 | 8610.42 | 1.021198 |
+| random_forest | 1280715.98 | +28.07% | -12.82% | 41 | 11142.69 | 1.223585 |
+
+Ranking by total return without costs: buy_and_hold, random_forest, single_rule, committee. With costs: buy_and_hold, random_forest, single_rule, committee. Ranking changed by costs: no.
+
+## Sharpe ratios and the Deflated Sharpe Ratio
+
+Method: Deflated Sharpe Ratio (Bailey & López de Prado, Journal of Portfolio Management 40(5), 2014). Basis: daily returns of the with-costs equity curves. Declared trials: 4. The declared trial count is the number of strategies compared in this evaluation. No parameter search was run over any strategy for this evaluation: the committee configuration and the forest hyperparameters were fixed before the run. Design choices made while building the lab also select, so this count is a lower bound on the effective number of trials and the DSR is, if anything, too kind.
+
+Expected maximum Sharpe under the null (per period): 0.015341. Best strategy by Sharpe: random_forest (annualised Sharpe 1.223585). Deflated Sharpe Ratio: 0.916578 over 503 daily observations.
+
+A DSR below 0.95 does not establish that the best strategy has any true skill; on one short synthetic history that is the expected reading, and it is reported so the raw Sharpe ratios are not mistaken for evidence.
 
 ## Intermediate (layer 3 material)
 
 Sentiment classifier accuracy against the bundled ground-truth labels: 334 of 406 (0.8226600985221675). Decision counts: {'BUY': 38, 'SELL': 36, 'HOLD': 30}.
 
-Small-sample warning: one synthetic history, a handful of symbols. These numbers describe this construction on this data; they are not evidence about real markets.
+Small-sample warning: one synthetic history, a handful of symbols, about a hundred judged decisions. The forest's hyperparameters are deliberately small for the same reason. These numbers describe this construction on this data; they are not evidence about real markets.

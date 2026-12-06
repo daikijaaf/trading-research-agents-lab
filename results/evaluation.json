@@ -17,7 +17,16 @@
   "buy_threshold": 1.5,
   "sell_threshold": -1.5,
   "hold_band": 0.03,
-  "initial_capital": 1000000.0
+  "initial_capital": 1000000.0,
+  "cost_rate_per_trade": 0.001,
+  "random_forest": {
+   "n_trees": 25,
+   "max_depth": 4,
+   "min_samples_leaf": 5,
+   "features_per_split": 3,
+   "min_train_samples": 40,
+   "seed": 20261207
+  }
  },
  "outcome": {
   "unit": "a committee decision verified under the pre-registered correctness rule",
@@ -44,25 +53,159 @@
   "excluded_horizon": 4,
   "total_decisions": 104
  },
+ "random_forest": {
+  "features": [
+   "return_20d",
+   "return_60d",
+   "return_252d",
+   "volatility_20d",
+   "price_vs_sma_fast",
+   "price_vs_sma_slow",
+   "rsi",
+   "max_drawdown_252d",
+   "drawdown_from_high"
+  ],
+  "outcome": {
+   "unit": "a random-forest implied decision (BUY when it predicts up, SELL when down) verified under the same pre-registered correctness rule as the committee",
+   "verified": 54,
+   "judged": 100,
+   "rate": 0.54,
+   "by_decision": {
+    "BUY": {
+     "correct": 39,
+     "judged": 71,
+     "rate": 0.549296
+    },
+    "SELL": {
+     "correct": 15,
+     "judged": 29,
+     "rate": 0.517241
+    }
+   },
+   "excluded_horizon": 4,
+   "no_prediction": 0
+  },
+  "training_samples": {
+   "total_labelled_samples": 208,
+   "per_decision_min": 104,
+   "per_decision_max": 204
+  }
+ },
  "strategies": {
   "committee": {
    "final_equity": 1131903.65,
    "total_return": 0.131904,
    "max_drawdown": -0.144791,
-   "trades": 25
+   "trades": 25,
+   "total_costs": 0.0,
+   "sharpe_annualized": 0.701633
   },
   "buy_and_hold": {
    "final_equity": 1302081.01,
    "total_return": 0.302081,
    "max_drawdown": -0.096667,
-   "trades": 4
+   "trades": 4,
+   "total_costs": 0.0,
+   "sharpe_annualized": 1.075449
   },
   "single_rule": {
    "final_equity": 1208678.94,
    "total_return": 0.208679,
    "max_drawdown": -0.085922,
-   "trades": 35
+   "trades": 35,
+   "total_costs": 0.0,
+   "sharpe_annualized": 1.067807
+  },
+  "random_forest": {
+   "final_equity": 1293559.57,
+   "total_return": 0.29356,
+   "max_drawdown": -0.127271,
+   "trades": 41,
+   "total_costs": 0.0,
+   "sharpe_annualized": 1.272735
   }
+ },
+ "strategies_with_costs": {
+  "committee": {
+   "final_equity": 1126740.58,
+   "total_return": 0.126741,
+   "max_drawdown": -0.146382,
+   "trades": 25,
+   "total_costs": 4665.88,
+   "sharpe_annualized": 0.676808
+  },
+  "buy_and_hold": {
+   "final_equity": 1301102.2,
+   "total_return": 0.301102,
+   "max_drawdown": -0.096602,
+   "trades": 4,
+   "total_costs": 999.0,
+   "sharpe_annualized": 1.076385
+  },
+  "single_rule": {
+   "final_equity": 1198394.16,
+   "total_return": 0.198394,
+   "max_drawdown": -0.087307,
+   "trades": 35,
+   "total_costs": 8610.42,
+   "sharpe_annualized": 1.021198
+  },
+  "random_forest": {
+   "final_equity": 1280715.98,
+   "total_return": 0.280716,
+   "max_drawdown": -0.128241,
+   "trades": 41,
+   "total_costs": 11142.69,
+   "sharpe_annualized": 1.223585
+  }
+ },
+ "transaction_costs": {
+  "rate_per_trade": 0.001,
+  "basis": "charged on the value of every trade (buys and sells) for every strategy alike; 0.1% per side is a round proxy for commission plus spread/slippage on liquid listed equities",
+  "total_costs": {
+   "committee": 4665.88,
+   "buy_and_hold": 999.0,
+   "single_rule": 8610.42,
+   "random_forest": 11142.69
+  },
+  "order_zero_cost": [
+   "buy_and_hold",
+   "random_forest",
+   "single_rule",
+   "committee"
+  ],
+  "order_with_costs": [
+   "buy_and_hold",
+   "random_forest",
+   "single_rule",
+   "committee"
+  ],
+  "ranking_changed": false
+ },
+ "multiple_testing": {
+  "method": "Deflated Sharpe Ratio (Bailey & López de Prado, Journal of Portfolio Management 40(5), 2014)",
+  "basis": "daily returns of the with-costs equity curves",
+  "trials_declared": 4,
+  "trials_note": "The declared trial count is the number of strategies compared in this evaluation. No parameter search was run over any strategy for this evaluation: the committee configuration and the forest hyperparameters were fixed before the run. Design choices made while building the lab also select, so this count is a lower bound on the effective number of trials and the DSR is, if anything, too kind.",
+  "per_period_sharpe": {
+   "committee": 0.042635,
+   "buy_and_hold": 0.067806,
+   "single_rule": 0.064329,
+   "random_forest": 0.077079
+  },
+  "annualized_sharpe": {
+   "committee": 0.676808,
+   "buy_and_hold": 1.076385,
+   "single_rule": 1.021198,
+   "random_forest": 1.223585
+  },
+  "expected_max_sharpe_per_period": 0.015341,
+  "best_strategy": "random_forest",
+  "best_sharpe_annualized": 1.223585,
+  "deflated_sharpe_ratio": 0.916578,
+  "observations": 503,
+  "best_returns_skewness": 0.042037,
+  "best_returns_kurtosis": 4.000053
  },
  "intermediate": {
   "sentiment_classifier": {
@@ -78,6 +221,7 @@
     "shares": 599.8469778117827,
     "price": 261.4,
     "value": 156800.0,
+    "cost": 0.0,
     "reason": "committee BUY (net +4.48)"
    },
    {
@@ -87,6 +231,7 @@
     "shares": 516.1116271256923,
     "price": 388.44,
     "value": 200478.4004407039,
+    "cost": 0.0,
     "reason": "committee BUY (net +4.83)"
    },
    {
@@ -96,6 +241,7 @@
     "shares": 73.5210981567281,
     "price": 258.73,
     "value": 19022.11372609026,
+    "cost": 0.0,
     "reason": "committee BUY (net +2.50)"
    },
    {
@@ -105,6 +251,7 @@
     "shares": 673.3680759685108,
     "price": 217.25,
     "value": 146289.21450415897,
+    "cost": 0.0,
     "reason": "stop rule: price fell 15% or more from entry 258.73"
    },
    {
@@ -114,6 +261,7 @@
     "shares": 127.41374189661167,
     "price": 442.65,
     "value": 56399.69285053515,
+    "cost": 0.0,
     "reason": "committee BUY (net +3.40)"
    },
    {
@@ -123,6 +271,7 @@
     "shares": 2094.1868633934105,
     "price": 126.02,
     "value": 263909.4285248376,
+    "cost": 0.0,
     "reason": "committee BUY (net +2.80)"
    },
    {
@@ -132,6 +281,7 @@
     "shares": 1510.5031246191477,
     "price": 219.84,
     "value": 332069.00691627344,
+    "cost": 0.0,
     "reason": "committee BUY (net +1.80)"
    },
    {
@@ -141,6 +291,7 @@
     "shares": 652.6084350222537,
     "price": 134.12,
     "value": 87527.84330518468,
+    "cost": 0.0,
     "reason": "committee BUY (net +3.55)"
    },
    {
@@ -150,6 +301,7 @@
     "shares": 1510.5031246191477,
     "price": 213.0,
     "value": 321737.16554387845,
+    "cost": 0.0,
     "reason": "committee SELL (net -3.00)"
    },
    {
@@ -159,6 +311,7 @@
     "shares": 1363.2000609954696,
     "price": 231.41,
     "value": 315458.12611496163,
+    "cost": 0.0,
     "reason": "committee BUY (net +2.30)"
    },
    {
@@ -168,6 +321,7 @@
     "shares": 228.23163353692573,
     "price": 136.03,
     "value": 31046.349110028008,
+    "cost": 0.0,
     "reason": "committee BUY (net +5.05)"
    },
    {
@@ -177,6 +331,7 @@
     "shares": 2975.0269319525896,
     "price": 127.29,
     "value": 378691.1781682451,
+    "cost": 0.0,
     "reason": "committee SELL (net -1.70)"
    },
    {
@@ -186,6 +341,7 @@
     "shares": 2355.9348660371547,
     "price": 132.91,
     "value": 313127.3030449982,
+    "cost": 0.0,
     "reason": "committee BUY (net +4.67)"
    },
    {
@@ -195,6 +351,7 @@
     "shares": 143.14695489879614,
     "price": 484.88,
     "value": 69409.09549132828,
+    "cost": 0.0,
     "reason": "committee BUY (net +1.55)"
    },
    {
@@ -204,6 +361,7 @@
     "shares": 2355.9348660371547,
     "price": 128.48,
     "value": 302690.5115884536,
+    "cost": 0.0,
     "reason": "committee SELL (net -2.25)"
    },
    {
@@ -213,6 +371,7 @@
     "shares": 971.8522561279897,
     "price": 216.8,
     "value": 210697.56912854817,
+    "cost": 0.0,
     "reason": "committee BUY (net +2.25)"
    },
    {
@@ -222,6 +381,7 @@
     "shares": 1363.2000609954696,
     "price": 228.09,
     "value": 310932.30191245663,
+    "cost": 0.0,
     "reason": "committee SELL (net -3.50)"
    },
    {
@@ -231,6 +391,7 @@
     "shares": 786.6723239211001,
     "price": 465.28,
     "value": 366022.89887400944,
+    "cost": 0.0,
     "reason": "committee SELL (net -1.75)"
    },
    {
@@ -240,6 +401,7 @@
     "shares": 1256.7077802050248,
     "price": 134.28,
     "value": 168750.72072593073,
+    "cost": 0.0,
     "reason": "committee BUY (net +2.05)"
    },
    {
@@ -249,6 +411,7 @@
     "shares": 79.9863953087686,
     "price": 227.16,
     "value": 18169.709558339877,
+    "cost": 0.0,
     "reason": "committee BUY (net +3.50)"
    },
    {
@@ -258,6 +421,7 @@
     "shares": 1256.7077802050248,
     "price": 126.7,
     "value": 159224.87575197665,
+    "cost": 0.0,
     "reason": "committee SELL (net -2.00)"
    },
    {
@@ -267,6 +431,7 @@
     "shares": 522.9389654383247,
     "price": 268.39,
     "value": 140351.58893399194,
+    "cost": 0.0,
     "reason": "committee BUY (net +1.52)"
    },
    {
@@ -276,6 +441,7 @@
     "shares": 34.872188269528735,
     "price": 319.56,
     "value": 11143.756483410602,
+    "cost": 0.0,
     "reason": "committee BUY (net +2.70)"
    },
    {
@@ -285,6 +451,7 @@
     "shares": 383.83397169413445,
     "price": 628.93,
     "value": 241404.69981759196,
+    "cost": 0.0,
     "reason": "committee BUY (net +2.31)"
    },
    {
@@ -294,6 +461,7 @@
     "shares": 173.99071332084745,
     "price": 316.1,
     "value": 54998.46448071988,
+    "cost": 0.0,
     "reason": "committee BUY (net +2.80)"
    }
   ],
