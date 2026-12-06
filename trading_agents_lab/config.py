@@ -66,6 +66,25 @@ DEFAULT_CONFIG: dict = {
         "eval_days": 504,
         "horizon_days": 20,
     },
+    "costs": {
+        # Charged on the value of every trade, buys and sells alike,
+        # for every strategy. 0.1% per side is a round proxy for
+        # commission plus spread/slippage on liquid listed equities;
+        # real costs vary by broker and instrument. The evaluation
+        # reports results with this rate and with zero cost.
+        "rate_per_trade": 0.001,
+    },
+    "random_forest": {
+        # Deliberately small: the judged sample is about a hundred
+        # decisions, and a large forest would mostly memorise the
+        # one synthetic history. Fixed before the first run.
+        "n_trees": 25,
+        "max_depth": 4,
+        "min_samples_leaf": 5,
+        "features_per_split": 3,
+        "min_train_samples": 40,
+        "seed": 20261207,
+    },
     "real_model": {
         "enabled": False,
         "model": "claude-haiku-4-5",
@@ -111,6 +130,17 @@ def validate_config(cfg: dict) -> None:
     ind = cfg["indicators"]
     if ind["sma_fast"] >= ind["sma_slow"]:
         raise ValueError("indicators.sma_fast must be < sma_slow")
+    costs = cfg["costs"]
+    if not 0.0 <= costs["rate_per_trade"] < 0.1:
+        raise ValueError("costs.rate_per_trade must be in [0, 0.1)")
+    rf = cfg["random_forest"]
+    if rf["n_trees"] < 1 or rf["max_depth"] < 1 \
+            or rf["min_samples_leaf"] < 1 or rf["features_per_split"] < 1:
+        raise ValueError(
+            "random_forest sizes (n_trees, max_depth, min_samples_leaf, "
+            "features_per_split) must be >= 1")
+    if rf["min_train_samples"] < 10:
+        raise ValueError("random_forest.min_train_samples must be >= 10")
 
 
 def load_config(path: str | Path | None = None,

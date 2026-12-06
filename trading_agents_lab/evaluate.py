@@ -1,4 +1,4 @@
-"""Walk-forward evaluation of the committee against two benchmarks.
+"""Walk-forward evaluation of the committee against three benchmarks.
 
 Design (fixed before the first run; changing any of it is an
 evaluation-side change and belongs in changes.json):
@@ -28,6 +28,23 @@ evaluation-side change and belongs in changes.json):
       risk.base_position_fraction when the close is above its
       fast simple moving average, be out otherwise. One rule, no
       debate, no news, no risk scaling.
+    Random forest: a single ML model (see random_forest.py),
+      retrained at each decision date on past samples only, with
+      an embargo so no training label uses prices from after the
+      decision date. Invested at risk.base_position_fraction when
+      it predicts an up move, out otherwise. Its implied decisions
+      (BUY when it predicts up, SELL when down) are judged by the
+      same correctness rule as the committee's.
+- Transaction costs: the whole simulation runs twice, once at a
+  zero cost rate (the original accounting) and once at
+  `costs.rate_per_trade`, charged on every trade's value for every
+  strategy alike. Both results are reported; if the ranking of the
+  strategies changes between the two, that is reported too.
+- Multiple testing: with four strategies compared on one history,
+  the best strategy's Sharpe ratio is inflated by selection. The
+  results therefore include a Deflated Sharpe Ratio (Bailey and
+  López de Prado, 2014; see stats.py) for the best strategy, with
+  the declared trial count published next to it.
 
 Everything is deterministic: same data and config give the same
 numbers on every run. The sample is small (a handful of symbols, one
@@ -44,9 +61,16 @@ from .committee import run_committee
 from .data import headlines_in_window, load_headlines, load_prices
 from .indicators import sma
 from .portfolio import PaperPortfolio, max_drawdown_of_equity
+from .random_forest import (FEATURE_NAMES, build_samples,
+                            eligible_samples, features_from_closes,
+                            train_forest)
 from .sentiment import classifier_accuracy
+from .stats import annualized_sharpe, daily_returns, deflated_sharpe_ratio
 
 NEWS_WINDOW_DAYS = 30
+
+STRATEGY_NAMES = ("committee", "buy_and_hold", "single_rule",
+                  "random_forest")
 
 
 def _price_map(prices: dict, idx: int) -> dict[str, float]:
@@ -62,9 +86,9 @@ def _correctness(decision: str, forward_return: float, cfg: dict) -> bool:
     return abs(forward_return) <= band
 
 
-def run_evaluation(root: Path, cfg: dict) -> dict:
-    prices = load_prices(root, cfg)
-    headlines = load_headlines(root, cfg)
+def _simulate(root: Path, cfg: dict, prices: dict, headlines: list,
+              samples: list, cost_rate: float) -> dict:
+    """One full pass over the window at one transaction-cost rate."""
     symbols = cfg["universe"]
     n = len(prices[symbols[0]])
     eval_days = cfg["evaluation"]["eval_days"]
@@ -73,33 +97,50 @@ def run_evaluation(root: Path, cfg: dict) -> dict:
     start = n - eval_days
     capital = cfg["portfolio"]["initial_capital"]
     stop = cfg["risk"]["stop_drawdown"]
+    base_fraction = cfg["risk"]["base_position_fraction"]
 
     decision_idx = list(range(start, n - 1, interval))
     dates = [r["date"] for r in prices[symbols[0]]]
 
-    committee_pf = PaperPortfolio(capital)
-    rule_pf = PaperPortfolio(capital)
-    bh_pf = PaperPortfolio(capital)
-    # Buy and hold: equal split at the first window close.
+    committee_pf = PaperPortfolio(capital, cost_rate)
+    rule_pf = PaperPortfolio(capital, cost_rate)
+    bh_pf = PaperPortfolio(capital, cost_rate)
+    rf_pf = PaperPortfolio(capital, cost_rate)
+    # Buy and hold: equal split at the first window close. Each buy
+    # targets an equal share of the cash that remains, which at a
+    # zero cost rate is exactly 1/len(symbols) of the capital each
+    # (the published setup), and with costs still buys every symbol
+    # instead of dropping the last one when earlier buys' costs
+    # have eaten into the cash.
     first_prices = _price_map(prices, start)
-    for s in symbols:
-        bh_pf.buy_to_fraction(s, first_prices[s], 1.0 / len(symbols),
-                              capital, dates[start], "buy and hold")
+    for i, s in enumerate(symbols):
+        eq = bh_pf.equity(first_prices)
+        target_value = bh_pf.cash / (len(symbols) - i)
+        if eq > 0:
+            bh_pf.buy_to_fraction(s, first_prices[s], target_value / eq,
+                                  eq, dates[start], "buy and hold")
 
     decisions: list[dict] = []
     correctness = {"BUY": [0, 0], "SELL": [0, 0], "HOLD": [0, 0]}
     excluded_horizon = 0
+    rf_correctness = {"BUY": [0, 0], "SELL": [0, 0]}
+    rf_excluded = 0
+    rf_no_prediction = 0
+    rf_train_sizes: list[int] = []
     committee_curve: list[float] = []
     rule_curve: list[float] = []
     bh_curve: list[float] = []
+    rf_curve: list[float] = []
 
     rule_invested: dict[str, bool] = {s: False for s in symbols}
+    rf_invested: dict[str, bool] = {s: False for s in symbols}
 
     for idx in range(start, n):
         day_prices = _price_map(prices, idx)
         committee_curve.append(committee_pf.equity(day_prices))
         rule_curve.append(rule_pf.equity(day_prices))
         bh_curve.append(bh_pf.equity(day_prices))
+        rf_curve.append(rf_pf.equity(day_prices))
 
         if idx not in decision_idx:
             continue
@@ -115,13 +156,47 @@ def run_evaluation(root: Path, cfg: dict) -> dict:
             if want_in and not rule_invested[s]:
                 eq = rule_pf.equity(exec_prices)
                 rule_pf.buy_to_fraction(
-                    s, exec_prices[s], cfg["risk"]["base_position_fraction"],
+                    s, exec_prices[s], base_fraction,
                     eq, exec_date, "rule: close above fast average")
                 rule_invested[s] = True
             elif not want_in and rule_invested[s]:
                 rule_pf.sell_all(s, exec_prices[s], exec_date,
                                  "rule: close below fast average")
                 rule_invested[s] = False
+
+        # --- random forest benchmark ---------------------------------
+        forest = train_forest(samples, idx, cfg)
+        if forest is not None:
+            rf_train_sizes.append(
+                len(eligible_samples(samples, idx)))
+        for s in symbols:
+            rows = prices[s]
+            closes = [r["close"] for r in rows[:idx + 1]]
+            feats = features_from_closes(closes, cfg)
+            if forest is None or feats is None:
+                rf_no_prediction += 1
+                continue
+            prediction = forest.predict_one(feats)
+            implied = "BUY" if prediction == 1 else "SELL"
+            if prediction == 1 and not rf_invested[s]:
+                eq = rf_pf.equity(exec_prices)
+                rf_pf.buy_to_fraction(
+                    s, exec_prices[s], base_fraction, eq, exec_date,
+                    "random forest: predicts up")
+                rf_invested[s] = True
+            elif prediction == 0 and rf_invested[s]:
+                rf_pf.sell_all(s, exec_prices[s], exec_date,
+                               "random forest: predicts down")
+                rf_invested[s] = False
+            fwd_idx = exec_idx + horizon
+            if fwd_idx < n:
+                fwd = (rows[fwd_idx]["close"] / exec_prices[s] - 1.0)
+                bucket = rf_correctness[implied]
+                bucket[1] += 1
+                if _correctness(implied, fwd, cfg):
+                    bucket[0] += 1
+            else:
+                rf_excluded += 1
 
         # --- committee: stop rule first, then the debate -------------
         for s in symbols:
@@ -163,18 +238,142 @@ def run_evaluation(root: Path, cfg: dict) -> dict:
             else:
                 excluded_horizon += 1
 
-    def strategy_block(pf: PaperPortfolio, curve: list[float]) -> dict:
+    portfolios = {
+        "committee": committee_pf,
+        "buy_and_hold": bh_pf,
+        "single_rule": rule_pf,
+        "random_forest": rf_pf,
+    }
+    curves = {
+        "committee": committee_curve,
+        "buy_and_hold": bh_curve,
+        "single_rule": rule_curve,
+        "random_forest": rf_curve,
+    }
+
+    def strategy_block(name: str) -> dict:
+        pf = portfolios[name]
+        curve = curves[name]
         final = curve[-1]
+        sharpe = annualized_sharpe(daily_returns(curve))
         return {
             "final_equity": round(final, 2),
             "total_return": round(final / capital - 1.0, 6),
             "max_drawdown": round(max_drawdown_of_equity(curve), 6),
             "trades": len(pf.trades),
+            "total_costs": round(pf.total_costs, 2),
+            "sharpe_annualized": (round(sharpe, 6)
+                                  if sharpe is not None else None),
         }
 
+    return {
+        "decisions": decisions,
+        "correctness": correctness,
+        "excluded_horizon": excluded_horizon,
+        "rf_correctness": rf_correctness,
+        "rf_excluded": rf_excluded,
+        "rf_no_prediction": rf_no_prediction,
+        "rf_train_sizes": rf_train_sizes,
+        "strategies": {name: strategy_block(name)
+                       for name in STRATEGY_NAMES},
+        "curves": curves,
+        "committee_trades": committee_pf.trades,
+    }
+
+
+def run_evaluation(root: Path, cfg: dict) -> dict:
+    prices = load_prices(root, cfg)
+    headlines = load_headlines(root, cfg)
+    symbols = cfg["universe"]
+    n = len(prices[symbols[0]])
+    eval_days = cfg["evaluation"]["eval_days"]
+    horizon = cfg["evaluation"]["horizon_days"]
+    interval = cfg["portfolio"]["decision_interval_days"]
+    start = n - eval_days
+    capital = cfg["portfolio"]["initial_capital"]
+    cost_rate = cfg["costs"]["rate_per_trade"]
+    dates = [r["date"] for r in prices[symbols[0]]]
+
+    samples = build_samples(prices, cfg, start)
+    free = _simulate(root, cfg, prices, headlines, samples, 0.0)
+    with_costs = _simulate(root, cfg, prices, headlines, samples,
+                           cost_rate)
+
+    correctness = free["correctness"]
     total_correct = sum(v[0] for v in correctness.values())
     total_judged = sum(v[1] for v in correctness.values())
     sentiment = classifier_accuracy(headlines)
+    decisions = free["decisions"]
+
+    rf_c = free["rf_correctness"]
+    rf_correct = sum(v[0] for v in rf_c.values())
+    rf_judged = sum(v[1] for v in rf_c.values())
+    rf_cfg = cfg["random_forest"]
+
+    # --- multiple testing: Deflated Sharpe Ratio ---------------------
+    # Basis: the with-costs daily equity curves (the realistic
+    # comparison). The selected strategy is the one with the highest
+    # Sharpe; the declared trial count is the number of strategies
+    # compared here. See stats.py for the method and its source.
+    curves = with_costs["curves"]
+    returns = {name: daily_returns(curves[name])
+               for name in STRATEGY_NAMES}
+    from .stats import sharpe_ratio
+    per_period = {name: sharpe_ratio(returns[name])
+                  for name in STRATEGY_NAMES}
+    trial_sharpes = [v for v in per_period.values() if v is not None]
+    trials = len(STRATEGY_NAMES)
+    best_name = max(STRATEGY_NAMES,
+                    key=lambda nm: (per_period[nm]
+                                    if per_period[nm] is not None
+                                    else float("-inf")))
+    dsr_block = deflated_sharpe_ratio(returns[best_name], trial_sharpes,
+                                      trials)
+    multiple_testing = {
+        "method": "Deflated Sharpe Ratio (Bailey & López de Prado, "
+                  "Journal of Portfolio Management 40(5), 2014)",
+        "basis": "daily returns of the with-costs equity curves",
+        "trials_declared": trials,
+        "trials_note": "The declared trial count is the number of "
+                       "strategies compared in this evaluation. No "
+                       "parameter search was run over any strategy "
+                       "for this evaluation: the committee "
+                       "configuration and the forest hyperparameters "
+                       "were fixed before the run. Design choices "
+                       "made while building the lab also select, so "
+                       "this count is a lower bound on the effective "
+                       "number of trials and the DSR is, if "
+                       "anything, too kind.",
+        "per_period_sharpe": {
+            k: (round(v, 6) if v is not None else None)
+            for k, v in per_period.items()},
+        "annualized_sharpe": {
+            name: with_costs["strategies"][name]["sharpe_annualized"]
+            for name in STRATEGY_NAMES},
+        "expected_max_sharpe_per_period": (
+            round(dsr_block["sr0"], 6)
+            if dsr_block["sr0"] is not None else None),
+        "best_strategy": best_name,
+        "best_sharpe_annualized":
+            with_costs["strategies"][best_name]["sharpe_annualized"],
+        "deflated_sharpe_ratio": (
+            round(dsr_block["dsr"], 6)
+            if dsr_block["dsr"] is not None else None),
+        "observations": dsr_block["observations"],
+        "best_returns_skewness": (
+            round(dsr_block["skewness"], 6)
+            if dsr_block.get("skewness") is not None else None),
+        "best_returns_kurtosis": (
+            round(dsr_block["kurtosis"], 6)
+            if dsr_block.get("kurtosis") is not None else None),
+    }
+
+    order_free = sorted(STRATEGY_NAMES,
+                        key=lambda nm: -free["strategies"][nm]
+                        ["total_return"])
+    order_costs = sorted(STRATEGY_NAMES,
+                         key=lambda nm: -with_costs["strategies"][nm]
+                         ["total_return"])
 
     result = {
         "config_summary": {
@@ -188,6 +387,15 @@ def run_evaluation(root: Path, cfg: dict) -> dict:
             "sell_threshold": cfg["thresholds"]["sell"],
             "hold_band": cfg["thresholds"]["hold_band"],
             "initial_capital": capital,
+            "cost_rate_per_trade": cost_rate,
+            "random_forest": {
+                "n_trees": rf_cfg["n_trees"],
+                "max_depth": rf_cfg["max_depth"],
+                "min_samples_leaf": rf_cfg["min_samples_leaf"],
+                "features_per_split": rf_cfg["features_per_split"],
+                "min_train_samples": rf_cfg["min_train_samples"],
+                "seed": rf_cfg["seed"],
+            },
         },
         "outcome": {
             "unit": "a committee decision verified under the "
@@ -201,17 +409,55 @@ def run_evaluation(root: Path, cfg: dict) -> dict:
                     "rate": (round(v[0] / v[1], 6) if v[1] else None)}
                 for k, v in correctness.items()
             },
-            "excluded_horizon": excluded_horizon,
+            "excluded_horizon": free["excluded_horizon"],
             "total_decisions": len(decisions),
         },
-        "strategies": {
-            "committee": strategy_block(committee_pf, committee_curve),
-            "buy_and_hold": strategy_block(bh_pf, bh_curve),
-            "single_rule": strategy_block(rule_pf, rule_curve),
+        "random_forest": {
+            "features": FEATURE_NAMES,
+            "outcome": {
+                "unit": "a random-forest implied decision (BUY when "
+                        "it predicts up, SELL when down) verified "
+                        "under the same pre-registered correctness "
+                        "rule as the committee",
+                "verified": rf_correct,
+                "judged": rf_judged,
+                "rate": (round(rf_correct / rf_judged, 6)
+                         if rf_judged else None),
+                "by_decision": {
+                    k: {"correct": v[0], "judged": v[1],
+                        "rate": (round(v[0] / v[1], 6) if v[1] else None)}
+                    for k, v in rf_c.items()
+                },
+                "excluded_horizon": free["rf_excluded"],
+                "no_prediction": free["rf_no_prediction"],
+            },
+            "training_samples": {
+                "total_labelled_samples": len(samples),
+                "per_decision_min": (min(free["rf_train_sizes"])
+                                     if free["rf_train_sizes"] else None),
+                "per_decision_max": (max(free["rf_train_sizes"])
+                                     if free["rf_train_sizes"] else None),
+            },
         },
+        "strategies": free["strategies"],
+        "strategies_with_costs": with_costs["strategies"],
+        "transaction_costs": {
+            "rate_per_trade": cost_rate,
+            "basis": "charged on the value of every trade (buys and "
+                     "sells) for every strategy alike; 0.1% per side "
+                     "is a round proxy for commission plus "
+                     "spread/slippage on liquid listed equities",
+            "total_costs": {
+                name: with_costs["strategies"][name]["total_costs"]
+                for name in STRATEGY_NAMES},
+            "order_zero_cost": order_free,
+            "order_with_costs": order_costs,
+            "ranking_changed": order_free != order_costs,
+        },
+        "multiple_testing": multiple_testing,
         "intermediate": {
             "sentiment_classifier": sentiment,
-            "committee_trades": committee_pf.trades,
+            "committee_trades": free["committee_trades"],
             "decision_counts": {
                 d: sum(1 for r in decisions if r["decision"] == d)
                 for d in ("BUY", "SELL", "HOLD")
@@ -222,10 +468,30 @@ def run_evaluation(root: Path, cfg: dict) -> dict:
     return result
 
 
+def _strategy_table(strategies: dict) -> list[str]:
+    lines = [
+        "| Strategy | Final equity | Total return | Max drawdown | "
+        "Trades | Total costs | Sharpe (ann.) |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
+    ]
+    for name in STRATEGY_NAMES:
+        s = strategies[name]
+        sharpe = s["sharpe_annualized"]
+        lines.append(
+            f"| {name} | {s['final_equity']:.2f} | "
+            f"{s['total_return'] * 100:+.2f}% | "
+            f"{s['max_drawdown'] * 100:.2f}% | {s['trades']} | "
+            f"{s['total_costs']:.2f} | "
+            f"{sharpe if sharpe is not None else 'n/a'} |")
+    return lines
+
+
 def render_evaluation_md(result: dict) -> str:
     cs = result["config_summary"]
     oc = result["outcome"]
-    st = result["strategies"]
+    rf = result["random_forest"]
+    tc = result["transaction_costs"]
+    mt = result["multiple_testing"]
     lines = [
         "# Walk-forward evaluation (auto-generated by `evaluate`)",
         "",
@@ -235,7 +501,7 @@ def render_evaluation_md(result: dict) -> str:
         f"{cs['horizon_days']} days, debate rounds "
         f"{cs['debate_rounds']}, paper capital {cs['initial_capital']:.0f}.",
         "",
-        "## Outcome (layer 1)",
+        "## Outcome (layer 1): the committee",
         "",
         f"Verified decisions: {oc['verified']} of {oc['judged']} judged "
         f"(rate {oc['rate']}); {oc['excluded_horizon']} decision(s) "
@@ -248,33 +514,87 @@ def render_evaluation_md(result: dict) -> str:
     for kind in ("BUY", "SELL", "HOLD"):
         b = oc["by_decision"][kind]
         lines.append(f"| {kind} | {b['correct']} | {b['judged']} | {b['rate']} |")
+    rfo = rf["outcome"]
     lines += [
         "",
-        "## Strategies (paper, same window and capital)",
+        "## Random forest benchmark: implied-decision correctness",
         "",
-        "| Strategy | Final equity | Total return | Max drawdown | Trades |",
-        "| --- | --- | --- | --- | --- |",
+        f"The forest (config: {cs['random_forest']}) predicts the "
+        f"direction of the forward return from the Quant indicators. "
+        f"Its implied decisions are judged by the same rule: "
+        f"{rfo['verified']} of {rfo['judged']} correct "
+        f"(rate {rfo['rate']}); {rfo['excluded_horizon']} excluded "
+        f"(horizon past data end), {rfo['no_prediction']} without a "
+        f"prediction (not enough eligible training samples). "
+        f"Training samples per decision date: "
+        f"{rf['training_samples']['per_decision_min']} to "
+        f"{rf['training_samples']['per_decision_max']} of "
+        f"{rf['training_samples']['total_labelled_samples']} labelled "
+        f"samples in total, all with labels fully known before the "
+        f"decision date (embargo enforced in code).",
+        "",
+        "| Implied decision | Correct | Judged | Rate |",
+        "| --- | --- | --- | --- |",
     ]
-    for name in ("committee", "buy_and_hold", "single_rule"):
-        s = st[name]
-        lines.append(
-            f"| {name} | {s['final_equity']:.2f} | "
-            f"{s['total_return'] * 100:+.2f}% | "
-            f"{s['max_drawdown'] * 100:.2f}% | {s['trades']} |")
-    inter = result["intermediate"]
-    sent = inter["sentiment_classifier"]
+    for kind in ("BUY", "SELL"):
+        b = rfo["by_decision"][kind]
+        lines.append(f"| {kind} | {b['correct']} | {b['judged']} | {b['rate']} |")
     lines += [
+        "",
+        "## Strategies, no transaction costs (paper, same window "
+        "and capital)",
+        "",
+    ]
+    lines += _strategy_table(result["strategies"])
+    lines += [
+        "",
+        f"## Strategies, with transaction costs "
+        f"({tc['rate_per_trade'] * 100:.2f}% of trade value per trade)",
+        "",
+    ]
+    lines += _strategy_table(result["strategies_with_costs"])
+    lines += [
+        "",
+        f"Ranking by total return without costs: "
+        f"{', '.join(tc['order_zero_cost'])}. With costs: "
+        f"{', '.join(tc['order_with_costs'])}. "
+        f"Ranking changed by costs: "
+        f"{'yes' if tc['ranking_changed'] else 'no'}.",
+        "",
+        "## Sharpe ratios and the Deflated Sharpe Ratio",
+        "",
+        f"Method: {mt['method']}. Basis: {mt['basis']}. "
+        f"Declared trials: {mt['trials_declared']}. "
+        f"{mt['trials_note']}",
+        "",
+        f"Expected maximum Sharpe under the null (per period): "
+        f"{mt['expected_max_sharpe_per_period']}. Best strategy by "
+        f"Sharpe: {mt['best_strategy']} (annualised Sharpe "
+        f"{mt['best_sharpe_annualized']}). Deflated Sharpe Ratio: "
+        f"{mt['deflated_sharpe_ratio']} over "
+        f"{mt['observations']} daily observations.",
+        "",
+        "A DSR below 0.95 does not establish that the best strategy "
+        "has any true skill; on one short synthetic history that is "
+        "the expected reading, and it is reported so the raw Sharpe "
+        "ratios are not mistaken for evidence.",
         "",
         "## Intermediate (layer 3 material)",
         "",
+    ]
+    inter = result["intermediate"]
+    sent = inter["sentiment_classifier"]
+    lines += [
         f"Sentiment classifier accuracy against the bundled ground-truth "
         f"labels: {sent['correct']} of {sent['n']} "
         f"({sent['accuracy']}). Decision counts: "
         f"{inter['decision_counts']}.",
         "",
         "Small-sample warning: one synthetic history, a handful of "
-        "symbols. These numbers describe this construction on this "
-        "data; they are not evidence about real markets.",
+        "symbols, about a hundred judged decisions. The forest's "
+        "hyperparameters are deliberately small for the same reason. "
+        "These numbers describe this construction on this data; they "
+        "are not evidence about real markets.",
         "",
     ]
     return "\n".join(lines)

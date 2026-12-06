@@ -10,8 +10,9 @@ Subcommands:
   docs          regenerate docs/generated/
 
 Overrides: --config PATH, --symbols A,B, --rounds N, --capital X,
---buy-threshold X, --sell-threshold X. Anything not overridden comes
-from the config file, then from the built-in defaults.
+--buy-threshold X, --sell-threshold X, and for `evaluate` also
+--cost-rate X. Anything not overridden comes from the config file,
+then from the built-in defaults.
 """
 
 from __future__ import annotations
@@ -44,6 +45,8 @@ def _overrides(args: argparse.Namespace) -> dict:
         out["thresholds"] = thresholds
     if getattr(args, "capital", None) is not None:
         out["portfolio"] = {"initial_capital": args.capital}
+    if getattr(args, "cost_rate", None) is not None:
+        out["costs"] = {"rate_per_trade": args.cost_rate}
     if getattr(args, "real_model", False):
         out["real_model"] = {"enabled": True}
     return out
@@ -69,6 +72,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p_eval = sub.add_parser("evaluate")
     _add_common(p_eval)
+    p_eval.add_argument("--cost-rate", type=float)
 
     p_real = sub.add_parser("run-real")
     _add_common(p_real)
@@ -103,15 +107,27 @@ def main(argv: list[str] | None = None) -> int:
         from .evaluate import run_evaluation, write_results
         result = run_evaluation(ROOT, cfg)
         write_results(ROOT, result)
-        oc, st = result["outcome"], result["strategies"]
+        oc = result["outcome"]
         print(f"Outcome: {oc['verified']} of {oc['judged']} decisions "
               f"verified (rate {oc['rate']}); "
               f"{oc['excluded_horizon']} excluded (horizon past data end).")
-        for name, block in st.items():
-            print(f"{name}: final equity {block['final_equity']:.2f} "
-                  f"(return {block['total_return'] * 100:+.2f}%, "
-                  f"max drawdown {block['max_drawdown'] * 100:.2f}%, "
-                  f"trades {block['trades']})")
+        rfo = result["random_forest"]["outcome"]
+        print(f"Random forest implied decisions: {rfo['verified']} of "
+              f"{rfo['judged']} verified (rate {rfo['rate']}).")
+        for label, st in (("no costs", result["strategies"]),
+                          ("with costs",
+                           result["strategies_with_costs"])):
+            for name, block in st.items():
+                print(f"{name} ({label}): final equity "
+                      f"{block['final_equity']:.2f} "
+                      f"(return {block['total_return'] * 100:+.2f}%, "
+                      f"max drawdown {block['max_drawdown'] * 100:.2f}%, "
+                      f"trades {block['trades']}, "
+                      f"costs {block['total_costs']:.2f})")
+        mt = result["multiple_testing"]
+        print(f"Deflated Sharpe Ratio: {mt['deflated_sharpe_ratio']} "
+              f"(best: {mt['best_strategy']}, declared trials "
+              f"{mt['trials_declared']})")
         print("Wrote results/evaluation.json, results/evaluation.md, "
               "results/sample-decision.md")
         return 0
