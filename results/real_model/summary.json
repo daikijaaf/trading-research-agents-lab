@@ -1,0 +1,215 @@
+{
+ "ran_at": "2026-12-06T09:41:15.677298+00:00",
+ "model": "claude-haiku-4-5",
+ "symbols": [
+  "ACME",
+  "BLZE",
+  "CRBN",
+  "DRFT"
+ ],
+ "calls": 8,
+ "total_estimated_cost_usd": 0.01705,
+ "note": "Demonstration path only: these outputs are recorded for inspection and never feed the walk-forward evaluation, whose numbers come from the deterministic path alone.",
+ "records": [
+  {
+   "symbol": "ACME",
+   "date": "2026-01-01",
+   "model": "claude-haiku-4-5",
+   "facts": "Symbol: ACME (fictional company, synthetic data)\nDate: 2026-01-01\nClose price: 602.30\nReturn 20d: 0.1934\nReturn 60d: 0.3027\nReturn 252d: 0.2047\nAnnualised volatility (20d): 0.2800\nFast SMA: 523.58; slow SMA: 486.49\nPrice vs fast SMA: 0.1503\nRSI: 67.1\nMax drawdown in the last 252d: -0.1676\nDrawdown from the 252d high: -0.0423\nNews in the last 30 trading days: 3 headlines, mean sentiment -0.33 (0 positive, 1 negative, 2 neutral)\nRecent headlines:\n- (2025-11-21) Acme Industrial warns of a slowdown and announces layoffs\n- (2025-12-11) Acme Industrial misses forecasts despite record sales in one division\n- (2026-01-01) Acme Industrial holds its annual meeting and confirms existing plans",
+   "deterministic_committee": {
+    "decision": "BUY",
+    "net_score": 4.25
+   },
+   "sides": {
+    "bull": {
+     "text": "# Bull Case for ACME – 2026-01-01\n\n• **Strong recent momentum (Return 20d: 0.1934, 60d: 0.3027):** ACME has delivered nearly 20% returns over the past month and 30% over two months, demonstrating sustained buying interest and positive price discovery despite near-term headwinds.\n\n• **Price above both moving averages (Fast SMA 523.58, Price vs fast SMA: 0.1503):** The stock is trading 15% above its 20-day moving average, confirming the uptrend is intact and that buyers remain committed at current levels.\n\n• **Moderate technical overbought signal (RSI: 67.1):** While RSI at 67 suggests the stock has risen sharply, it is not yet in extreme overbought territory (which would be >70), leaving room for continued appreciation before reversal signals appear.\n\n• **Limited damage from recent sell-off (Drawdown from 252d high: -0.0423):** Despite warnings and missed forecasts in recent weeks, the stock is only 4.2% below its 252-day high, indicating resilience and that the market has largely absorbed the negative news.\n\n• **One division posting record sales:** Buried in the negative headline about missed forecasts is evidence of a bright spot—record sales in one division—suggesting ACME has pockets of operational strength to build on.\n\nSTANCE_SCORE: 2",
+     "stance_score": 2.0,
+     "usage": {
+      "input_tokens": 421,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 336,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+     },
+     "model_returned": "claude-haiku-4-5-20251001",
+     "estimated_cost_usd": 0.002101
+    },
+    "bear": {
+     "text": "# Bear Case Against ACME\n\n• **RSI at 67.1 signals overbought conditions** – The stock is trading in overbought territory, historically associated with pullback risk and mean reversion.\n\n• **Negative recent sentiment (-0.33 mean) with operational red flags** – Recent headlines include a company-issued slowdown warning and layoff announcement (2025-11-21), plus a miss on forecasts despite record sales in one division (2025-12-11), suggesting operational inconsistency and execution risk.\n\n• **High annualized volatility (28%) with elevated recent momentum** – The 20-day return of +19.34% and 60-day return of +30.27% reflect a sharp run-up that has outpaced the more modest 252-day return (+20.47%), raising sustainability concerns given the volatility profile.\n\n• **Stock is 15% above fast-moving average** – At a 15.03% premium to the 20-day SMA, the stock has extended significantly ahead of near-term technical support, leaving room for consolidation or retreat.\n\n• **Max drawdown history of -16.76% over 252 days** – The stock has experienced substantial past declines, indicating it is not immune to sharp reversals even during the measured 252-day window.\n\nSTANCE_SCORE: -3",
+     "stance_score": -3.0,
+     "usage": {
+      "input_tokens": 459,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 305,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+     },
+     "model_returned": "claude-haiku-4-5-20251001",
+     "estimated_cost_usd": 0.001984
+    }
+   }
+  },
+  {
+   "symbol": "BLZE",
+   "date": "2026-01-01",
+   "model": "claude-haiku-4-5",
+   "facts": "Symbol: BLZE (fictional company, synthetic data)\nDate: 2026-01-01\nClose price: 351.41\nReturn 20d: 0.0487\nReturn 60d: 0.3891\nReturn 252d: 0.8053\nAnnualised volatility (20d): 0.3406\nFast SMA: 323.62; slow SMA: 252.89\nPrice vs fast SMA: 0.0859\nRSI: 65.5\nMax drawdown in the last 252d: -0.1112\nDrawdown from the 252d high: -0.0079\nNews in the last 30 trading days: 3 headlines, mean sentiment +0.50 (2 positive, 1 negative, 0 neutral)\nRecent headlines:\n- (2025-11-27) Blaze Software downgraded by analysts on concerns about weak growth\n- (2025-12-08) Blaze Software wins regulatory approval for its flagship product\n- (2025-12-18) Blaze Software shares surge as new partnership expands its market",
+   "deterministic_committee": {
+    "decision": "BUY",
+    "net_score": 4.9
+   },
+   "sides": {
+    "bull": {
+     "text": "# Bull Case for BLZE – 2026-01-01\n\n• **Strong medium-term momentum**: The 60-day return of +38.91% and 252-day return of +80.53% demonstrate sustained upward price movement, indicating investor confidence and positive fundamental or technical shifts.\n\n• **Price above both moving averages**: Trading 8.59% above the fast SMA (323.62) and significantly above the slow SMA (252.89) suggests the stock remains in an established uptrend with support building underneath.\n\n• **RSI in bullish momentum zone**: An RSI of 65.5 indicates strong momentum without being overbought (which would be >70), leaving room for continued appreciation while still showing conviction behind the move.\n\n• **Recent positive news catalysts**: Over the last 30 trading days, positive sentiment outweighs negative (mean +0.50), with two key catalysts—regulatory approval for the flagship product and a new partnership announcement—providing concrete growth drivers heading into 2026.\n\n• **Limited downside risk from recent highs**: The drawdown from the 252-day high is only -0.79%, suggesting the stock has not retreated significantly and remains near its peak, indicating sustained buyer interest at current levels.\n\nSTANCE_SCORE: 3",
+     "stance_score": 3.0,
+     "usage": {
+      "input_tokens": 420,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 289,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+     },
+     "model_returned": "claude-haiku-4-5-20251001",
+     "estimated_cost_usd": 0.001865
+    },
+    "bear": {
+     "text": "# Bear Case Against BLZE\n\n• **Elevated volatility and valuation momentum risk (0.3406 annualized volatility, 0.0859 premium to fast SMA):** The stock trades at an 8.6% premium to its 20-day moving average with annualized volatility exceeding 34%, suggesting the recent 48.7% 20-day return has pushed price well ahead of technical anchors. High volatility at stretched valuations typically precedes corrections.\n\n• **RSI signals overbought conditions (RSI: 65.5):** At 65.5, the RSI sits in overbought territory, indicating momentum may be exhausted and the stock vulnerable to pullback or consolidation rather than continued appreciation.\n\n• **Analyst downgrade reflects fundamental concerns (2025-11-27 downgrade on \"weak growth\"):** Despite positive recent news, analysts specifically cited weak growth concerns just 35 days ago. The two subsequent positive headlines (regulatory approval, partnership) may represent tactical bounces rather than resolution of the underlying growth deceleration.\n\n• **Year-long returns mask significant drawdown history (0.8053 YTD return but -0.1112 max drawdown):** While the 252-day return appears strong, the maximum drawdown of 11.1% demonstrates the stock has experienced material corrections. Current positioning near 52-week highs leaves limited margin of safety.\n\n• **Mixed sentiment with unresolved structural issues (mean sentiment +0.50, but analyst downgrade unrefuted):** Only 3 headlines in 30 days with mixed signals. The positive headlines do not explicitly address the analyst downgrade's \"weak growth\" thesis, leaving the core concern unresolved.\n\nSTANCE_SCORE: -3",
+     "stance_score": -3.0,
+     "usage": {
+      "input_tokens": 458,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 394,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+     },
+     "model_returned": "claude-haiku-4-5-20251001",
+     "estimated_cost_usd": 0.002428
+    }
+   }
+  },
+  {
+   "symbol": "CRBN",
+   "date": "2026-01-01",
+   "model": "claude-haiku-4-5",
+   "facts": "Symbol: CRBN (fictional company, synthetic data)\nDate: 2026-01-01\nClose price: 322.86\nReturn 20d: 0.0126\nReturn 60d: 0.0057\nReturn 252d: 0.1333\nAnnualised volatility (20d): 0.2497\nFast SMA: 304.49; slow SMA: 271.14\nPrice vs fast SMA: 0.0603\nRSI: 58.0\nMax drawdown in the last 252d: -0.2862\nDrawdown from the 252d high: -0.0201\nNews in the last 30 trading days: 2 headlines, mean sentiment +0.00 (0 positive, 0 negative, 2 neutral)\nRecent headlines:\n- (2025-12-02) Carbon Materials misses expectations as demand falls sharply\n- (2025-12-22) Carbon Materials reports strong growth despite a costly recall",
+   "deterministic_committee": {
+    "decision": "BUY",
+    "net_score": 3.3
+   },
+   "sides": {
+    "bull": {
+     "text": "# Bull Case for CRBN on 2026-01-01\n\n• **Strong medium-term momentum (252d return: +13.33%)**: CRBN has delivered double-digit annualized returns over the past year, demonstrating the company's ability to create shareholder value and recover from challenges.\n\n• **Price above both moving averages (fast SMA gap: +6.03%)**: The stock is trading 6% above its 20-day fast SMA and significantly above its 200-day slow SMA (271.14), suggesting positive near-term technicals and an uptrend structure remains intact.\n\n• **RSI at 58.0 indicates room to run**: The relative strength index sits comfortably in mid-range territory—neither overbought nor oversold—suggesting the stock has not exhausted bullish momentum and room exists for further upside without obvious technical resistance.\n\n• **Modest recent drawdown (-2.01% from 252d high)**: Despite a maximum drawdown of -28.62% over the past year, current drawdown is only -2.01%, indicating the stock has largely recovered from its worst levels and risk/reward may be more balanced now.\n\n• **Mixed but resilient recent headlines**: Recent news shows the company faces headwinds (demand decline, costly recall), but the latest headline (12-22) pivots to \"strong growth,\" suggesting operational resilience and potential narrative improvement heading into 2026.\n\nSTANCE_SCORE: 2",
+     "stance_score": 2.0,
+     "usage": {
+      "input_tokens": 391,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 330,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+     },
+     "model_returned": "claude-haiku-4-5-20251001",
+     "estimated_cost_usd": 0.002041
+    },
+    "bear": {
+     "text": "# Bear Case Against CRBN\n\n• **Deteriorating momentum despite year-long gains**: The 252-day return of +13.33% masks sharply decelerating short-term performance—the 60-day return of +0.57% and 20-day return of +1.26% show the rally is stalling significantly, suggesting momentum is exhausted.\n\n• **Extreme volatility creates significant downside risk**: The annualized 20-day volatility of 24.97% is exceptionally high, and combined with a maximum 252-day drawdown of -28.62%, indicates CRBN is prone to sharp reversals that could wipe out gains quickly.\n\n• **Conflicting operational signals amid execution concerns**: Recent headlines (2025-12-02 and 2025-12-22) paint a contradictory picture—one reports missing expectations with sharply falling demand, while the other cites strong growth but acknowledges a costly recall. This operational uncertainty and quality issues raise red flags about sustainability.\n\n• **Extended valuation relative to volatility**: At 6.03% above the fast SMA and with RSI at 58.0 (not yet overbought but elevated), the stock is priced for optimism that conflicts with the demonstrated demand weakness reported in early December.\n\n• **Neutral sentiment offers no support case**: Zero positive headlines in the last 30 trading days, combined with neutral mean sentiment of 0.00, means there is no near-term catalyst or investor enthusiasm to justify further upside.\n\nSTANCE_SCORE: -3",
+     "stance_score": -3.0,
+     "usage": {
+      "input_tokens": 429,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 348,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+     },
+     "model_returned": "claude-haiku-4-5-20251001",
+     "estimated_cost_usd": 0.002169
+    }
+   }
+  },
+  {
+   "symbol": "DRFT",
+   "date": "2026-01-01",
+   "model": "claude-haiku-4-5",
+   "facts": "Symbol: DRFT (fictional company, synthetic data)\nDate: 2026-01-01\nClose price: 110.45\nReturn 20d: -0.0610\nReturn 60d: -0.2459\nReturn 252d: -0.1429\nAnnualised volatility (20d): 0.3679\nFast SMA: 123.64; slow SMA: 129.67\nPrice vs fast SMA: -0.1067\nRSI: 38.5\nMax drawdown in the last 252d: -0.3352\nDrawdown from the 252d high: -0.3240\nNews in the last 30 trading days: 3 headlines, mean sentiment +1.00 (3 positive, 0 negative, 0 neutral)\nRecent headlines:\n- (2025-11-28) Draft Logistics announces a recovery plan that wins investor praise\n- (2025-12-15) Draft Logistics shares surge as new partnership expands its market\n- (2025-12-30) Draft Logistics beats expectations as demand for its core products grows",
+   "deterministic_committee": {
+    "decision": "SELL",
+    "net_score": -4.0
+   },
+   "sides": {
+    "bull": {
+     "text": "# Bull Case for DRFT – 2026-01-01\n\n• **Unanimous positive sentiment (3 positive headlines, mean +1.00):** All recent news over the past 30 trading days is constructive, including a recovery plan, new partnership expansion, and beating expectations on core product demand. This signals genuine operational momentum and market validation.\n\n• **RSI at 38.5 indicates oversold conditions:** The stock is in oversold territory, historically associated with mean-reversion opportunities. Combined with positive news flow, this suggests the market may have over-discounted recent bad price action.\n\n• **Deep drawdown creates asymmetric risk/reward:** At -32.4% drawdown from the 252d high and -33.5% max drawdown, the stock has already suffered substantial punishment. The recent positive catalysts (recovery plan, partnership, beat) suggest the worst may be priced in, offering better risk/reward than at higher prices.\n\n• **Recent operational beat vs. negative price action divergence:** Despite beating expectations just days ago (2025-12-30), the stock remains down 24.6% over 60d and 14.3% over 252d. This disconnect between improving fundamentals and lagging price suggests potential catch-up opportunity as sentiment normalizes.\n\nSTANCE_SCORE: 2",
+     "stance_score": 2.0,
+     "usage": {
+      "input_tokens": 417,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 293,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+     },
+     "model_returned": "claude-haiku-4-5-20251001",
+     "estimated_cost_usd": 0.001882
+    },
+    "bear": {
+     "text": "# Bear Case Against DRFT on 2026-01-01\n\n• **Severe medium-term momentum collapse** (Return 60d: -0.2459, Return 20d: -0.0610): Despite three consecutive positive headlines, the stock has declined 24.6% over the past 60 days and remains down 6.1% over the last 20 days. This suggests recent \"good news\" sentiment has failed to arrest a deeper fundamental deterioration.\n\n• **Price fundamentally below both moving averages** (Price vs fast SMA: -0.1067; Fast SMA 123.64 vs Slow SMA 129.67): The stock trades 10.7% below its 20-day moving average while the fast SMA itself sits below the slow SMA, signaling bearish technical structure and lack of upward momentum confirmation.\n\n• **RSI indicates oversold conditions but with caveats** (RSI: 38.5): While technically oversold, RSI alone does not confirm reversal; combined with the negative price momentum above, this suggests weakness persists rather than a capitulation bottom.\n\n• **Extreme drawdown suggests underlying stress** (Max drawdown 252d: -0.3352; Drawdown from 252d high: -0.3240): The stock has surrendered 32-34% from its 252-day peak. The similarity between max drawdown and current drawdown indicates the stock has not recovered meaningfully and remains near its lows, undermining confidence in the recent positive headlines.\n\n• **Positive sentiment disconnect from price action** (News sentiment +1.00 vs Return 60d: -0.2459): Three consecutive positive stories in the last 30 days have failed to reverse the 60-day decline, suggesting either the headlines lack market credibility or underlying headwinds outweigh announced developments.\n\nSTANCE_SCORE: -3",
+     "stance_score": -3.0,
+     "usage": {
+      "input_tokens": 455,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 425,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+     },
+     "model_returned": "claude-haiku-4-5-20251001",
+     "estimated_cost_usd": 0.00258
+    }
+   }
+  }
+ ]
+}
