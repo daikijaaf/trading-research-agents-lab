@@ -109,9 +109,11 @@ BUSINESS_OBJECTIVES = [
      "on synthetic data, labelled as such."),
     ("BO-4", "Honest evaluation against benchmarks",
      "The committee is compared, on the same window and capital, "
-     "with buy-and-hold and with a single-rule baseline, and its "
-     "decisions are verified under a correctness rule fixed before "
-     "the evaluation ran."),
+     "with buy-and-hold, a single-rule baseline and a single ML "
+     "model (random forest), with transaction costs on and off, "
+     "and its decisions are verified under a correctness rule "
+     "fixed before the evaluation ran; the best strategy's Sharpe "
+     "ratio is deflated for multiple testing."),
     ("BO-5", "Variable by configuration",
      "Symbols, period, agent composition, debate rounds, decision "
      "thresholds and paper capital are configuration, so the same "
@@ -164,10 +166,10 @@ FUNCTIONAL_REQUIREMENTS = [
      "at close t fill at close t+1; the stop rule exits positions "
      "that fall the configured amount from entry.",
      ["portfolio.py", "evaluate.py"], ["test_evaluation.py"]),
-    ("FR-10", "Walk-forward evaluation against two benchmarks",
-     "The committee, buy-and-hold and a single SMA rule run on the "
-     "same window and capital; returns, max drawdown and trade "
-     "counts are reported for all three.",
+    ("FR-10", "Walk-forward evaluation against benchmarks",
+     "The committee, buy-and-hold, a single SMA rule and a random "
+     "forest run on the same window and capital; returns, max "
+     "drawdown and trade counts are reported for all four.",
      ["evaluate.py"], ["test_evaluation.py"]),
     ("FR-11", "Decision verification (the outcome)",
      "Each committee decision is verified under the correctness rule "
@@ -184,6 +186,22 @@ FUNCTIONAL_REQUIREMENTS = [
      "generate_docs.py produces BRD, PRD, SDD, TSD and TRACEABILITY "
      "from the code, config and measured results.",
      ["generate_docs.py"], []),
+    ("FR-14", "Random forest benchmark, leak-free",
+     "A random forest (standard library only) over the Quant "
+     "indicators predicts the direction of the forward return; it "
+     "is retrained at each decision date on samples whose labels "
+     "were fully known before that date (embargo), and its implied "
+     "decisions are judged by the same correctness rule as the "
+     "committee's.",
+     ["random_forest.py", "evaluate.py"], ["test_random_forest.py"]),
+    ("FR-15", "Transaction costs and multiple-testing correction",
+     "The evaluation runs with zero transaction cost and with the "
+     "configured per-trade rate applied to every strategy alike, "
+     "and reports both, plus a Deflated Sharpe Ratio (Bailey & "
+     "López de Prado, 2014) for the best strategy with the "
+     "declared trial count.",
+     ["stats.py", "portfolio.py", "evaluate.py"],
+     ["test_stats.py", "test_evaluation.py"]),
 ]
 
 NON_FUNCTIONAL = [
@@ -211,7 +229,8 @@ def _eval_numbers() -> str:
         "| Strategy | Final equity | Total return | Max drawdown | Trades |",
         "| --- | --- | --- | --- | --- |",
     ]
-    for name in ("committee", "buy_and_hold", "single_rule"):
+    for name in ("committee", "buy_and_hold", "single_rule",
+                 "random_forest"):
         s = st[name]
         lines.append(
             f"| {name} | {s['final_equity']:.2f} | "
@@ -228,7 +247,9 @@ def gen_brd() -> str:
     lines += ["", "## Scope", "",
               "In scope: a deterministic, paper-only research "
               "committee over bundled synthetic data; a walk-forward "
-              "evaluation against two benchmarks; an opt-in "
+              "evaluation against three benchmarks (buy-and-hold, a "
+              "single rule, a random forest), with transaction "
+              "costs and a multiple-testing correction; an opt-in "
               "real-model path for the Bull/Bear wording.",
               "",
               "Out of scope: real trading, broker or account "
@@ -285,6 +306,13 @@ def gen_sdd() -> str:
               "- **D5 Real model at the wording layer only**: the "
               "opt-in path replaces Bull/Bear prose, parses one "
               "stance number, and is fenced off from the evaluation.",
+              "- **D6 Leak-free ML benchmark, costs as accounting**: "
+              "the random forest trains only on samples whose labels "
+              "were known before the decision date (label_known_idx "
+              "embargo, asserted by tests), and transaction costs "
+              "are charged inside the portfolio so they change "
+              "sizes and cash, never which decisions a strategy "
+              "makes.",
               ""]
     return "\n".join(lines)
 
@@ -324,7 +352,8 @@ def gen_traceability() -> str:
     lines += ["", "Business objectives map to requirements as follows: "
               "BO-1 -> FR-02, FR-10, FR-13; BO-2 -> FR-03..FR-08; "
               "BO-3 -> FR-09 and the absence of any broker code; "
-              "BO-4 -> FR-10, FR-11; BO-5 -> FR-01; BO-6 -> FR-13.",
+              "BO-4 -> FR-10, FR-11, FR-14, FR-15; BO-5 -> FR-01; "
+              "BO-6 -> FR-13.",
               ""]
     return "\n".join(lines)
 

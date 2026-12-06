@@ -95,6 +95,15 @@ conditions without code changes:
   taken every `portfolio.decision_interval_days` days.
 - `evaluation`: the window length and the verification horizon.
 - `indicators`: the look-back windows for every indicator.
+- `costs.rate_per_trade`: the transaction cost charged on every
+  trade's value, for every strategy alike (0.001 by default: 0.1%
+  per side, a round proxy for commission plus spread/slippage on
+  liquid listed equities; `--cost-rate` overrides it for
+  `evaluate`). The evaluation always reports a zero-cost run next
+  to the costed run.
+- `random_forest`: the ML benchmark's size (trees, depth, minimum
+  leaf, features per split), its minimum training samples and its
+  seed. Deliberately small; see the evaluation section.
 
 ```
 python3 -m trading_agents_lab run                      # latest date, default config
@@ -114,7 +123,7 @@ python3 -m trading_agents_lab run          # one session per symbol, latest date
 python3 -m trading_agents_lab evaluate     # walk-forward evaluation -> results/
 python3 -m trading_agents_lab gen-data     # regenerate the bundled dataset (fixed seed)
 python3 -m trading_agents_lab docs         # regenerate docs/generated/
-python3 -m unittest discover -s tests      # 47 tests
+python3 -m unittest discover -s tests      # 78 tests
 ```
 
 `evaluate` writes `results/evaluation.json`, `results/evaluation.md`
@@ -161,7 +170,9 @@ pre-registered correctness rule.
 The deterministic path makes no model calls and spends nothing, so
 there is no monetary cost per outcome to compute for the evaluation
 itself; the counts that would feed one are the 104 committee
-sessions and 47 tests' worth of local compute, which are not priced.
+sessions and 78 tests' worth of local compute, which are not priced.
+(The transaction costs in layer 3 are paper accounting inside the
+simulation, not a cost of running the evaluation.)
 
 The opt-in real-model path (below) spent an estimated $0.01705 for
 its 8 demonstration calls. Its outputs are a single-date
@@ -171,14 +182,64 @@ so the path's price is visible.
 
 ### Layer 3: breakdown (intermediate metrics)
 
-Paper results of the three strategies on the same window and
-capital (full record in `results/evaluation.json`):
+Paper results of the four strategies on the same window and
+capital (full record in `results/evaluation.json`). The fourth
+strategy is a **random forest**: a single ML model over the Quant
+indicators, retrained at each decision date on past samples only
+(a sample's label — the direction of the forward return over the
+same horizon, measured the same way as the correctness rule — may
+train a decision only once that label was fully known, an embargo
+the tests assert). It was added as the strongest classical tabular
+baseline that the standard library can express, next to the
+simplest interpretable one (the single rule). Its hyperparameters
+are deliberately small (25 trees, depth 4): with about a hundred
+judged decisions, a larger forest would mostly memorise this one
+history, and its numbers below carry that small-sample warning.
+
+No transaction costs:
 
 | Strategy | Final equity | Total return | Max drawdown | Trades |
 | --- | --- | --- | --- | --- |
 | Committee | 1,131,903.65 | +13.19% | −14.48% | 25 |
 | Buy and hold | 1,302,081.01 | +30.21% | −9.67% | 4 |
 | Single rule (SMA crossover) | 1,208,678.94 | +20.87% | −8.59% | 35 |
+| Random forest | 1,293,559.57 | +29.36% | −12.73% | 41 |
+
+With transaction costs at 0.1% of trade value per trade (the
+configured `costs.rate_per_trade`, charged to every strategy
+alike):
+
+| Strategy | Final equity | Total return | Max drawdown | Trades | Costs paid |
+| --- | --- | --- | --- | --- | --- |
+| Committee | 1,126,740.58 | +12.67% | −14.64% | 25 | 4,665.88 |
+| Buy and hold | 1,301,102.20 | +30.11% | −9.66% | 4 | 999.00 |
+| Single rule (SMA crossover) | 1,198,394.16 | +19.84% | −8.73% | 35 | 8,610.42 |
+| Random forest | 1,280,715.98 | +28.07% | −12.82% | 41 | 11,142.69 |
+
+Costs lowered every strategy's return and changed no trade counts
+and **not the ranking**: buy and hold, random forest, single rule,
+committee, in that order, with and without costs.
+
+The forest's implied decisions (BUY when it predicts up, SELL when
+down), judged by the same pre-registered correctness rule as the
+committee's: **54 of 100 correct, rate 0.540** (BUY 39 of 71,
+0.549; SELL 15 of 29, 0.517), against the committee's 0.450.
+Training samples per decision date ran from 104 to 204 (208
+labelled samples in total on the decision grid).
+
+Sharpe ratios (annualised, with-costs curves) and the correction
+for having compared four strategies: committee 0.68, buy and hold
+1.08, single rule 1.02, random forest 1.22. The best of them is
+the random forest — and selecting the best of four is exactly how
+a Sharpe ratio gets inflated, so the results include a **Deflated
+Sharpe Ratio** (Bailey & López de Prado, "The Deflated Sharpe
+Ratio", Journal of Portfolio Management 40(5), 2014): with the
+declared trial count of 4 (the strategies compared here; no
+parameter search was run, and the count is a lower bound, since
+design choices also select), the expected maximum Sharpe under the
+null is 0.0153 per day, and the forest's **DSR is 0.917** — below
+the conventional 0.95 line. After deflation, not even the best
+strategy's Sharpe establishes skill on this sample.
 
 Other intermediate metrics: decision counts BUY 38 / SELL 36 /
 HOLD 30; sentiment classifier accuracy 334 of 406 (0.823) against
@@ -189,23 +250,42 @@ by unit tests, not by this run).
 
 Honest reading of these numbers:
 
-- On this synthetic history the committee made paper money and
-  still finished behind both benchmarks, with the deepest drawdown
-  of the three. Position sizing by inverse volatility kept it
-  partly in cash through a window the generator filled with strong
-  trends, and buy-and-hold simply rode them.
-- The decision accuracy, 0.450 overall, is below a coin flip. The
-  HOLD verdict is the weakest (0.367): in a series with this much
-  volatility, a ±3% band over 20 trading days is a narrow target,
-  and most "nothing will happen" calls were wrong because something
-  did.
+- **A single ML model beat the committee.** On this synthetic
+  history the random forest — one model, no debate, no news, no
+  risk agent — was more often right than the committee (0.540
+  against 0.450) and made more paper money (+29.36% against
+  +13.19% without costs; +28.07% against +12.67% with costs). The
+  deliberation machinery, as configured, subtracts value relative
+  to a plain tabular model fed the same indicators. That is the
+  result this evaluation exists to be able to say.
+- The forest still finished behind buy-and-hold on return, with a
+  deeper drawdown (−12.73% against −9.67%): the window's strong
+  trends rewarded simply staying invested, and the forest's 41
+  trades also made it the largest payer of transaction costs.
+- The committee also still finished behind both simpler
+  benchmarks, with the deepest drawdown of the four. Position
+  sizing by inverse volatility kept it partly in cash through a
+  window the generator filled with strong trends.
+- The committee's decision accuracy, 0.450 overall, is below a
+  coin flip. The HOLD verdict is the weakest (0.367): in a series
+  with this much volatility, a ±3% band over 20 trading days is a
+  narrow target, and most "nothing will happen" calls were wrong
+  because something did.
+- And the deflated Sharpe says the quiet part: with four
+  strategies compared on 503 days of one synthetic history, a best
+  Sharpe of 1.22 deflates to a DSR of 0.917 — under the line. None
+  of the four, the forest included, has demonstrated skill by that
+  standard; the ranking above is a description of this history,
+  not a discovery.
 - None of this is evidence about real markets. The generator's
-  regime menu was written by the author; a committee tuned to it
-  would be fitting the menu, not the world. What the evaluation
-  does establish is narrower and, for this lab, the point: every
-  decision the committee made can be re-read with its evidence,
-  its debate and its risk note, and re-checked against a rule that
-  was fixed before the run.
+  regime menu was written by the author; a committee (or a forest)
+  tuned to it would be fitting the menu, not the world. What the
+  evaluation does establish is narrower and, for this lab, the
+  point: every decision the committee made can be re-read with its
+  evidence, its debate and its risk note, and re-checked against a
+  rule that was fixed before the run — and the comparison now
+  includes the strongest simple alternative, costs, and a
+  correction for having looked at four strategies at once.
 
 ## Real-model path (opt-in)
 
@@ -262,10 +342,10 @@ python3 generate_docs.py        # or: python3 -m trading_agents_lab docs
 Generated files, in `docs/generated/` (do not edit them by hand):
 
 - `BRD.md`: business objectives (BO-1 to BO-6) and scope.
-- `PRD.md`: functional requirements (FR-01 to FR-13),
+- `PRD.md`: functional requirements (FR-01 to FR-15),
   non-functional requirements, and the configuration surface.
 - `SDD.md`: modules as parsed from the code, and design decisions
-  D1 to D5.
+  D1 to D6.
 - `TSD.md`: the test specification, mapped to the real tests in
   `tests/`, with its gaps stated.
 - `TRACEABILITY.md`: the BO -> FR -> module -> test matrix.
@@ -285,8 +365,18 @@ Generated files, in `docs/generated/` (do not edit them by hand):
 - Decisions are taken every 20 trading days and the stop rule is
   checked only at decision dates; nothing here reacts inside the
   interval.
-- Fractional shares and zero transaction costs are assumed, which
-  flatters all three strategies equally.
+- Fractional shares are assumed. Transaction costs are no longer
+  assumed away — the evaluation reports a zero-cost run and a run
+  at the configured per-trade rate side by side — but the costed
+  rate is a single flat proxy; real costs vary by broker,
+  instrument and size, and no tax or market-impact model exists
+  here.
+- The random forest is a benchmark, not a validated strategy: it
+  is trained and judged on the same single synthetic history
+  (disjoint in time, embargoed, but one history), with about a
+  hundred judged decisions. Its hyperparameters were fixed before
+  the run and not searched; a search would have to be declared as
+  more trials in the Deflated Sharpe Ratio.
 
 ## License
 
