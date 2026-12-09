@@ -123,7 +123,7 @@ python3 -m trading_agents_lab run          # one session per symbol, latest date
 python3 -m trading_agents_lab evaluate     # walk-forward evaluation -> results/
 python3 -m trading_agents_lab gen-data     # regenerate the bundled dataset (fixed seed)
 python3 -m trading_agents_lab docs         # regenerate docs/generated/
-python3 -m unittest discover -s tests      # 78 tests
+python3 -m unittest discover -s tests      # 93 tests
 ```
 
 `evaluate` writes `results/evaluation.json`, `results/evaluation.md`
@@ -170,7 +170,7 @@ pre-registered correctness rule.
 The deterministic path makes no model calls and spends nothing, so
 there is no monetary cost per outcome to compute for the evaluation
 itself; the counts that would feed one are the 104 committee
-sessions and 78 tests' worth of local compute, which are not priced.
+sessions and 93 tests' worth of local compute, which are not priced.
 (The transaction costs in layer 3 are paper accounting inside the
 simulation, not a cost of running the evaluation.)
 
@@ -240,6 +240,41 @@ design choices also select), the expected maximum Sharpe under the
 null is 0.0153 per day, and the forest's **DSR is 0.917** — below
 the conventional 0.95 line. After deflation, not even the best
 strategy's Sharpe establishes skill on this sample.
+
+### Signal quality: the Information Coefficient (IC)
+
+Hit rate asks whether a call was right; the IC asks the sharper
+question of whether a strategy's *scores ranked the universe in
+the order it then performed*. The IC here is the Spearman rank
+correlation, at each decision date, between the continuous score
+and the forward return each symbol then realised over the same
+20-day horizon the correctness rule judges (the forest's score is
+its estimated probability of an up move; the committee's is its
+net score, bull total minus bear total). In practitioner use a
+stable IC of roughly 0.05 to 0.10 is read as a real, if modest,
+signal. Measured over the 25 decision dates whose horizon fits
+inside the data (1 date excluded, its horizon past the data end;
+100 judged (date, symbol) pairs per strategy):
+
+| Strategy | Mean IC | ICIR | t-stat | Positive dates | Pooled Spearman |
+| --- | --- | --- | --- | --- | --- |
+| Random forest | −0.055 | −0.097 | −0.48 | 40% | +0.039 |
+| Committee | −0.096 | −0.139 | −0.69 | 48% | −0.009 |
+
+Neither score ranked this history usefully: both mean ICs are
+slightly negative, with t-statistics far from significance. The
+forest's 0.540 direction hit rate and its negative mean IC are
+compatible, and the difference is the point of reporting both —
+it was right about direction more often than not, but its
+*strongest* scores did not land on the largest moves, so as a
+ranking signal it carried nothing. The committee's net score
+ranked no better. Caveat, stated next to the numbers wherever
+they appear: the universe has only four symbols, so each date's
+IC rests on four ranks, a single date's IC can take only a few
+values, and the mean over 25 dates is a coarse summary; the
+pooled figure flattens all 100 pairs across dates and is not a
+cross-sectional IC. IC is additive reporting only — it changes
+no decision and no other number in this evaluation.
 
 Other intermediate metrics: decision counts BUY 38 / SELL 36 /
 HOLD 30; sentiment classifier accuracy 334 of 406 (0.823) against

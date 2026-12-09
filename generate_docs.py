@@ -202,6 +202,16 @@ FUNCTIONAL_REQUIREMENTS = [
      "declared trial count.",
      ["stats.py", "portfolio.py", "evaluate.py"],
      ["test_stats.py", "test_evaluation.py"]),
+    ("FR-16", "Information Coefficient signal-quality reporting",
+     "For the two strategies that produce a continuous score (the "
+     "forest's probability of an up move and the committee's net "
+     "score), the evaluation reports an Information Coefficient "
+     "summary: the per-date Spearman rank correlation between the "
+     "score and the forward return the correctness rule judges, "
+     "over the same judged pairs, with the four-symbol limitation "
+     "stated next to the numbers. IC is additive reporting only; "
+     "it changes no decision and no other metric.",
+     ["stats.py", "evaluate.py"], ["test_ic.py", "test_evaluation.py"]),
 ]
 
 NON_FUNCTIONAL = [
@@ -352,7 +362,7 @@ def gen_traceability() -> str:
     lines += ["", "Business objectives map to requirements as follows: "
               "BO-1 -> FR-02, FR-10, FR-13; BO-2 -> FR-03..FR-08; "
               "BO-3 -> FR-09 and the absence of any broker code; "
-              "BO-4 -> FR-10, FR-11, FR-14, FR-15; BO-5 -> FR-01; "
+              "BO-4 -> FR-10, FR-11, FR-14, FR-15, FR-16; BO-5 -> FR-01; "
               "BO-6 -> FR-13.",
               ""]
     return "\n".join(lines)
