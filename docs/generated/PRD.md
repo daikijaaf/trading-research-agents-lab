@@ -19,6 +19,7 @@
 - **FR-13 Auto-generated documentation set**: generate_docs.py produces BRD, PRD, SDD, TSD and TRACEABILITY from the code, config and measured results.
 - **FR-14 Random forest benchmark, leak-free**: A random forest (standard library only) over the Quant indicators predicts the direction of the forward return; it is retrained at each decision date on samples whose labels were fully known before that date (embargo), and its implied decisions are judged by the same correctness rule as the committee's.
 - **FR-15 Transaction costs and multiple-testing correction**: The evaluation runs with zero transaction cost and with the configured per-trade rate applied to every strategy alike, and reports both, plus a Deflated Sharpe Ratio (Bailey & López de Prado, 2014) for the best strategy with the declared trial count.
+- **FR-16 Information Coefficient signal-quality reporting**: For the two strategies that produce a continuous score (the forest's probability of an up move and the committee's net score), the evaluation reports an Information Coefficient summary: the per-date Spearman rank correlation between the score and the forward return the correctness rule judges, over the same judged pairs, with the four-symbol limitation stated next to the numbers. IC is additive reporting only; it changes no decision and no other metric.
 
 ## Non-functional requirements
 

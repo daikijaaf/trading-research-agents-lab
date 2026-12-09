@@ -34,7 +34,7 @@
 
 ### evaluate.py
 
-`run_evaluation`, `render_evaluation_md`, `render_sample_decision`, `write_results`, `strategy_block`
+`run_evaluation`, `render_evaluation_md`, `render_sample_decision`, `write_results`, `strategy_block`, `r`
 
 ### indicators.py
 
@@ -58,7 +58,7 @@
 
 ### stats.py
 
-`daily_returns`, `sharpe_ratio`, `annualized_sharpe`, `skewness`, `kurtosis`, `expected_max_sharpe`, `deflated_sharpe_ratio`
+`daily_returns`, `sharpe_ratio`, `annualized_sharpe`, `skewness`, `kurtosis`, `expected_max_sharpe`, `deflated_sharpe_ratio`, `spearman_rank_correlation`, `information_coefficient`
 
 ## Design decisions
 

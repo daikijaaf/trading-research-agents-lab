@@ -51,6 +51,24 @@
 - `test_multiple_testing_block`
 - `test_zero_cost_rate_makes_variants_equal`
 
+### test_ic.py (15 tests)
+
+- `test_perfect_correlation`
+- `test_perfect_negative_correlation`
+- `test_known_value`
+- `test_ties_take_average_ranks`
+- `test_too_few_pairs_returns_none`
+- `test_zero_variance_returns_none`
+- `test_length_mismatch_returns_none`
+- `test_scale_and_shift_invariant`
+- `test_per_date_ics`
+- `test_excluded_dates_counted`
+- `test_mean_std_icir_tstat`
+- `test_positive_rate`
+- `test_pooled_uses_all_pairs`
+- `test_empty_input`
+- `test_single_date_has_no_std`
+
 ### test_indicators.py (9 tests)
 
 - `test_sma_known_value`
@@ -109,7 +127,7 @@
 - `test_more_trials_deflate`
 - `test_weak_series_scores_low`
 
-Total: 78 tests.
+Total: 93 tests.
 
 ## Stated gaps
 

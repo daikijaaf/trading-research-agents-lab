@@ -19,5 +19,6 @@
 | FR-13 | Auto-generated documentation set | generate_docs.py | none (stated gap) |
 | FR-14 | Random forest benchmark, leak-free | random_forest.py, evaluate.py | test_random_forest.py |
 | FR-15 | Transaction costs and multiple-testing correction | stats.py, portfolio.py, evaluate.py | test_stats.py, test_evaluation.py |
+| FR-16 | Information Coefficient signal-quality reporting | stats.py, evaluate.py | test_ic.py, test_evaluation.py |
 
-Business objectives map to requirements as follows: BO-1 -> FR-02, FR-10, FR-13; BO-2 -> FR-03..FR-08; BO-3 -> FR-09 and the absence of any broker code; BO-4 -> FR-10, FR-11, FR-14, FR-15; BO-5 -> FR-01; BO-6 -> FR-13.
+Business objectives map to requirements as follows: BO-1 -> FR-02, FR-10, FR-13; BO-2 -> FR-03..FR-08; BO-3 -> FR-09 and the absence of any broker code; BO-4 -> FR-10, FR-11, FR-14, FR-15, FR-16; BO-5 -> FR-01; BO-6 -> FR-13.
