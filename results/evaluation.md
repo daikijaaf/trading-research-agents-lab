@@ -49,6 +49,19 @@ Expected maximum Sharpe under the null (per period): 0.015341. Best strategy by 
 
 A DSR below 0.95 does not establish that the best strategy has any true skill; on one short synthetic history that is the expected reading, and it is reported so the raw Sharpe ratios are not mistaken for evidence.
 
+## Signal quality: Information Coefficient (IC)
+
+Method: Per decision date, the Spearman rank correlation between the strategy's continuous score across the universe and the forward return each symbol then realised over the evaluation horizon, measured from the execution close — the same forward return the correctness rule judges, over the same judged pairs. IC is additive reporting: it changes no decision and no other number.
+
+| Strategy | Mean IC | IC std | ICIR | t-stat | Positive rate | IC dates | Excluded dates | Pooled Spearman |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Random forest | -0.0548 | 0.5656 | -0.0969 | -0.4845 | 0.4000 | 25 | 1 | 0.0391 |
+| Committee | -0.0960 | 0.6931 | -0.1385 | -0.6925 | 0.4800 | 25 | 1 | -0.0094 |
+
+Pooled Spearman is computed over 100 (date, symbol) pairs for the forest and 100 for the committee. Limitation: The universe has four symbols, so each date's IC rests on four ranks: a single date's IC can take only a few values and the mean over dates is a coarse summary. The pooled Spearman flattens all (date, symbol) pairs; it mixes dates and is not a cross-sectional IC.
+
+In practitioner use a stable IC of roughly 0.05 to 0.10 is read as a real, if modest, signal. Read these numbers with that scale and with the limitation above; on four symbols they describe how the scores ranked this one history, nothing more.
+
 ## Intermediate (layer 3 material)
 
 Sentiment classifier accuracy against the bundled ground-truth labels: 334 of 406 (0.8226600985221675). Decision counts: {'BUY': 38, 'SELL': 36, 'HOLD': 30}.
