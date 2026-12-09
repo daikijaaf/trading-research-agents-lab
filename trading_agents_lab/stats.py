@@ -1,4 +1,5 @@
-"""Return statistics: Sharpe ratio and the Deflated Sharpe Ratio.
+"""Return statistics: Sharpe ratio, the Deflated Sharpe Ratio, and
+the Information Coefficient.
 
 The Deflated Sharpe Ratio (DSR) follows Bailey and López de Prado,
 "The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest
@@ -32,6 +33,22 @@ every strategy configuration whose results were looked at before
 selecting the best one. The evaluation declares its count in the
 results (see evaluate.py); a count that is too small makes the DSR
 too kind, which is why the declaration is published next to it.
+
+The Information Coefficient (IC) measures something different from
+the return statistics above: not what a strategy earned, but
+whether its *scores* ranked the universe in the order the symbols
+then actually performed. At each decision date the IC is the
+Spearman rank correlation between the strategy's continuous score
+for each symbol and that symbol's realised forward return. A
+strategy can be right about direction more often than not and
+still rank badly (its strongest scores landing on the smallest
+moves), and the hit rate alone would not show that; the IC does.
+The summary statistics are the mean IC across dates, its sample
+standard deviation, the ICIR (mean / standard deviation, the
+consistency of the signal), the t-statistic of the mean, and the
+share of dates with a positive IC. In practitioner use a stable
+IC of roughly 0.05 to 0.10 is read as a real, if modest, signal;
+a mean near zero, or one carried by a few dates, is not.
 """
 
 from __future__ import annotations
@@ -144,4 +161,110 @@ def deflated_sharpe_ratio(selected_returns: list[float],
         "observations": t,
         "skewness": skew,
         "kurtosis": kurt,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Information Coefficient
+# ---------------------------------------------------------------------------
+
+def _average_ranks(values: list[float]) -> list[float]:
+    """1-based ranks; tied values share the average of their ranks."""
+    order = sorted(range(len(values)), key=lambda i: values[i])
+    ranks = [0.0] * len(values)
+    i = 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) \
+                and values[order[j + 1]] == values[order[i]]:
+            j += 1
+        average = (i + j) / 2.0 + 1.0
+        for k in range(i, j + 1):
+            ranks[order[k]] = average
+        i = j + 1
+    return ranks
+
+
+def _pearson(xs: list[float], ys: list[float]) -> float | None:
+    n = len(xs)
+    mean_x = sum(xs) / n
+    mean_y = sum(ys) / n
+    sxy = sum((x - mean_x) * (y - mean_y) for x, y in zip(xs, ys))
+    sxx = sum((x - mean_x) ** 2 for x in xs)
+    syy = sum((y - mean_y) ** 2 for y in ys)
+    if sxx == 0.0 or syy == 0.0:
+        return None
+    return sxy / math.sqrt(sxx * syy)
+
+
+def spearman_rank_correlation(xs: list[float],
+                              ys: list[float]) -> float | None:
+    """Spearman rank correlation of two equal-length series.
+
+    Returns None when there are fewer than 3 pairs or when either
+    series has zero variance (all values equal, so the ranks carry
+    no information). Ties take average ranks.
+    """
+    if len(xs) != len(ys) or len(xs) < 3:
+        return None
+    return _pearson(_average_ranks(xs), _average_ranks(ys))
+
+
+def information_coefficient(
+        pairs_by_date: list[list[tuple[float, float]]]) -> dict:
+    """Summarise the IC of one strategy's scores.
+
+    `pairs_by_date` holds, per decision date, the (score, forward
+    return) pairs across the universe. A date contributes its
+    Spearman IC only when it has at least 3 pairs and neither side
+    is constant; excluded dates are counted, not dropped silently.
+
+    The pooled Spearman flattens every pair (including pairs from
+    excluded dates) into one correlation. It is a secondary figure:
+    it mixes dates, so it is not a cross-sectional IC, and it is
+    published next to the per-date summary rather than instead of
+    it.
+    """
+    ics: list[float] = []
+    excluded = 0
+    flat_scores: list[float] = []
+    flat_returns: list[float] = []
+    for pairs in pairs_by_date:
+        flat_scores += [p[0] for p in pairs]
+        flat_returns += [p[1] for p in pairs]
+        if len(pairs) < 3:
+            excluded += 1
+            continue
+        ic = spearman_rank_correlation([p[0] for p in pairs],
+                                       [p[1] for p in pairs])
+        if ic is None:
+            excluded += 1
+        else:
+            ics.append(ic)
+    n = len(ics)
+    mean_ic = sum(ics) / n if n else None
+    if n >= 2 and mean_ic is not None:
+        var = sum((v - mean_ic) ** 2 for v in ics) / (n - 1)
+        sd: float | None = math.sqrt(var)
+    else:
+        sd = None
+    icir = (mean_ic / sd
+            if mean_ic is not None and sd is not None and sd > 0.0
+            else None)
+    t_stat = (mean_ic / (sd / math.sqrt(n))
+              if icir is not None and sd is not None else None)
+    positive_rate = (sum(1 for v in ics if v > 0.0) / n
+                     if n else None)
+    return {
+        "ic_by_date": ics,
+        "mean_ic": mean_ic,
+        "ic_std": sd,
+        "icir": icir,
+        "t_stat": t_stat,
+        "positive_rate": positive_rate,
+        "n_dates": n,
+        "n_dates_excluded": excluded,
+        "pooled_spearman": spearman_rank_correlation(flat_scores,
+                                                     flat_returns),
+        "n_pairs": len(flat_scores),
     }

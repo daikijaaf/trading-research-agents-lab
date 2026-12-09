@@ -45,6 +45,14 @@ evaluation-side change and belongs in changes.json):
   results therefore include a Deflated Sharpe Ratio (Bailey and
   López de Prado, 2014; see stats.py) for the best strategy, with
   the declared trial count published next to it.
+- Signal quality: for the two strategies that produce a continuous
+  score at decision time (the forest's probability of an up move
+  and the committee's net score), the results also include an
+  Information Coefficient summary (see stats.py): the per-date
+  Spearman rank correlation between the score and the same forward
+  return the correctness rule judges, collected from exactly the
+  pairs the correctness check judges. IC is additive reporting
+  only: it changes no decision, no trade and no other number.
 
 Everything is deterministic: same data and config give the same
 numbers on every run. The sample is small (a handful of symbols, one
@@ -65,7 +73,8 @@ from .random_forest import (FEATURE_NAMES, build_samples,
                             eligible_samples, features_from_closes,
                             train_forest)
 from .sentiment import classifier_accuracy
-from .stats import annualized_sharpe, daily_returns, deflated_sharpe_ratio
+from .stats import (annualized_sharpe, daily_returns,
+                    deflated_sharpe_ratio, information_coefficient)
 
 NEWS_WINDOW_DAYS = 30
 
@@ -127,6 +136,13 @@ def _simulate(root: Path, cfg: dict, prices: dict, headlines: list,
     rf_excluded = 0
     rf_no_prediction = 0
     rf_train_sizes: list[int] = []
+    # IC collection: per decision date, the (score, forward return)
+    # pairs for the two scored strategies. A pair is recorded in
+    # exactly the branch that judges correctness, with the same
+    # forward return, so the IC and the hit rate describe the same
+    # judged set.
+    rf_pairs_by_date: list[list[tuple[float, float]]] = []
+    committee_pairs_by_date: list[list[tuple[float, float]]] = []
     committee_curve: list[float] = []
     rule_curve: list[float] = []
     bh_curve: list[float] = []
@@ -147,6 +163,8 @@ def _simulate(root: Path, cfg: dict, prices: dict, headlines: list,
         exec_idx = idx + 1
         exec_prices = _price_map(prices, exec_idx)
         exec_date = dates[exec_idx]
+        rf_day_pairs: list[tuple[float, float]] = []
+        committee_day_pairs: list[tuple[float, float]] = []
 
         # --- single-rule benchmark -----------------------------------
         for s in symbols:
@@ -191,6 +209,8 @@ def _simulate(root: Path, cfg: dict, prices: dict, headlines: list,
             fwd_idx = exec_idx + horizon
             if fwd_idx < n:
                 fwd = (rows[fwd_idx]["close"] / exec_prices[s] - 1.0)
+                rf_day_pairs.append(
+                    (forest.predict_proba_up(feats), fwd))
                 bucket = rf_correctness[implied]
                 bucket[1] += 1
                 if _correctness(implied, fwd, cfg):
@@ -231,12 +251,16 @@ def _simulate(root: Path, cfg: dict, prices: dict, headlines: list,
             fwd_idx = exec_idx + horizon
             if fwd_idx < n:
                 fwd = (prices[s][fwd_idx]["close"] / exec_prices[s] - 1.0)
+                committee_day_pairs.append((record["net_score"], fwd))
                 bucket = correctness[record["decision"]]
                 bucket[1] += 1
                 if _correctness(record["decision"], fwd, cfg):
                     bucket[0] += 1
             else:
                 excluded_horizon += 1
+
+        rf_pairs_by_date.append(rf_day_pairs)
+        committee_pairs_by_date.append(committee_day_pairs)
 
     portfolios = {
         "committee": committee_pf,
@@ -274,6 +298,11 @@ def _simulate(root: Path, cfg: dict, prices: dict, headlines: list,
         "rf_excluded": rf_excluded,
         "rf_no_prediction": rf_no_prediction,
         "rf_train_sizes": rf_train_sizes,
+        "ic": {
+            "random_forest": information_coefficient(rf_pairs_by_date),
+            "committee": information_coefficient(
+                committee_pairs_by_date),
+        },
         "strategies": {name: strategy_block(name)
                        for name in STRATEGY_NAMES},
         "curves": curves,
@@ -375,6 +404,56 @@ def run_evaluation(root: Path, cfg: dict) -> dict:
                          key=lambda nm: -with_costs["strategies"][nm]
                          ["total_return"])
 
+    # --- signal quality: Information Coefficient ---------------------
+    # Scores and forward returns do not depend on the cost rate, so
+    # the zero-cost pass supplies the pairs (the same pass that
+    # supplies the correctness counts).
+    def _ic_block(name: str, score_description: str) -> dict:
+        block = free["ic"][name]
+
+        def r(v):
+            return round(v, 6) if v is not None else None
+
+        return {
+            "score": score_description,
+            "mean_ic": r(block["mean_ic"]),
+            "ic_std": r(block["ic_std"]),
+            "icir": r(block["icir"]),
+            "t_stat": r(block["t_stat"]),
+            "positive_rate": r(block["positive_rate"]),
+            "n_dates": block["n_dates"],
+            "n_dates_excluded": block["n_dates_excluded"],
+            "pooled_spearman": r(block["pooled_spearman"]),
+            "n_pairs": block["n_pairs"],
+            "ic_by_date": [round(v, 6) for v in block["ic_by_date"]],
+        }
+
+    ic_block = {
+        "method": "Per decision date, the Spearman rank correlation "
+                  "between the strategy's continuous score across "
+                  "the universe and the forward return each symbol "
+                  "then realised over the evaluation horizon, "
+                  "measured from the execution close — the same "
+                  "forward return the correctness rule judges, over "
+                  "the same judged pairs. IC is additive reporting: "
+                  "it changes no decision and no other number.",
+        "limitation": "The universe has four symbols, so each "
+                      "date's IC rests on four ranks: a single "
+                      "date's IC can take only a few values and "
+                      "the mean over dates is a coarse summary. "
+                      "The pooled Spearman flattens all (date, "
+                      "symbol) pairs; it mixes dates and is not a "
+                      "cross-sectional IC.",
+        "random_forest": _ic_block(
+            "random_forest",
+            "predict_proba_up: the forest's estimated probability "
+            "that the forward return over the horizon is positive"),
+        "committee": _ic_block(
+            "committee",
+            "net_score: bull claim total minus bear claim total "
+            "for the symbol at the decision date"),
+    }
+
     result = {
         "config_summary": {
             "universe": symbols,
@@ -455,6 +534,7 @@ def run_evaluation(root: Path, cfg: dict) -> dict:
             "ranking_changed": order_free != order_costs,
         },
         "multiple_testing": multiple_testing,
+        "ic": ic_block,
         "intermediate": {
             "sentiment_classifier": sentiment,
             "committee_trades": free["committee_trades"],
@@ -578,6 +658,41 @@ def render_evaluation_md(result: dict) -> str:
         "has any true skill; on one short synthetic history that is "
         "the expected reading, and it is reported so the raw Sharpe "
         "ratios are not mistaken for evidence.",
+        "",
+        "## Signal quality: Information Coefficient (IC)",
+        "",
+        f"Method: {result['ic']['method']}",
+        "",
+        "| Strategy | Mean IC | IC std | ICIR | t-stat | Positive "
+        "rate | IC dates | Excluded dates | Pooled Spearman |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+    ]
+
+    def _fmt(v) -> str:
+        return f"{v:.4f}" if v is not None else "n/a"
+
+    for label, key in (("Random forest", "random_forest"),
+                       ("Committee", "committee")):
+        b = result["ic"][key]
+        lines.append(
+            f"| {label} | {_fmt(b['mean_ic'])} | {_fmt(b['ic_std'])} "
+            f"| {_fmt(b['icir'])} | {_fmt(b['t_stat'])} | "
+            f"{_fmt(b['positive_rate'])} | {b['n_dates']} | "
+            f"{b['n_dates_excluded']} | {_fmt(b['pooled_spearman'])} "
+            f"|")
+    lines += [
+        "",
+        f"Pooled Spearman is computed over "
+        f"{result['ic']['random_forest']['n_pairs']} (date, symbol) "
+        f"pairs for the forest and "
+        f"{result['ic']['committee']['n_pairs']} for the committee. "
+        f"Limitation: {result['ic']['limitation']}",
+        "",
+        "In practitioner use a stable IC of roughly 0.05 to 0.10 is "
+        "read as a real, if modest, signal. Read these numbers with "
+        "that scale and with the limitation above; on four symbols "
+        "they describe how the scores ranked this one history, "
+        "nothing more.",
         "",
         "## Intermediate (layer 3 material)",
         "",
